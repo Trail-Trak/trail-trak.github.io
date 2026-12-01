@@ -38,7 +38,7 @@ const RANGE_RE = /(?<![\d:])(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*(?:-|–|—|to)\s
 const TIME_RE = /(?<![\d:/])(1[0-2]|0?[1-9])(?::([0-5]\d))?(?:\s*([ap])\.?\s?m\.?|([ap]))(?![a-z])/gi;
 const BARE_TIME_RE = /(?<![\d:/$])(1[0-2]|0?[1-9]):([0-5]\d)(?!\s*(?:\/|min|mi\b|pace|\d))/gi;
 const NOON_RE = /(?<![a-z])(noon|sunrise|sunset)(?![a-z])/gi;
-const CANCEL_RE = /cancel+ed|cancel+ing|\bno run\b|not running|postponed|rain(?:ed)? out|no club run/i;
+const CANCEL_RE = /\bcancel|\bno run\b|not running|postponed|rain(?:ed)? out|no club run|called off/i;
 const NOT_A_RUN_RE = /\b(yoga|strength (?:training|class)|conditioning|wellness walk|clinic|webinar|class|workshop|volunteer|packet pick-?up)\b/i;
 const RECAP_RE = /\b(thank(s| you)|crushed|recap|what a (run|morning|night)|shout ?out|killed it|great turnout)\b/i;
 const EXPLICIT_PLACE_RE = /(?:📍|📌|location\s*[:\-]|where\s*[:\-]|meet(?:ing)?(?: up)?\s+(?:at|@)|start(?:ing)?\s+(?:at|from)|meet\s*[:\-])\s*([^\n.!|•·]{3,70})/gi;
@@ -80,6 +80,29 @@ export function distanceRange(label) {
   if (miles.length) return [Math.min(...miles), Math.max(...miles)];
   if (/long/i.test(label)) return [8, 26.2];
   return null;
+}
+
+// ---------- OCR clean-up ----------
+// Tesseract turns ordinary photos into lines like "PA a CE ET el PE Thm Ra eS". Keep a line only when
+// most of its words look like real words, days, times, dates or distances.
+const OCR_GOOD = /^(?:mon|tue|tues|wed|weds|thu|thur|thurs|fri|sat|sun)(?:day|sday|nesday|rsday|urday)?s?$|^\d{1,2}(?::\d\d)?(?:am|pm|a|p)$|^\d{1,2}\/\d{1,2}(?:\/\d{2,4})?$|^\d+(?:\.\d+)?(?:k|mi|miles?|km)$|^[@#]\w{2,}/i;
+const SHORT_WORDS = new Set(["at", "on", "to", "in", "of", "us", "we", "is", "it", "be", "by", "or", "an", "my", "up", "do", "go", "so", "no", "me", "am", "pm", "mi", "5k"]);
+function ocrWord(tok) {
+  const t = tok.replace(/^[^\p{L}\p{N}@#]+|[^\p{L}\p{N}]+$/gu, "");
+  if (!t) return null;                          // punctuation only: doesn't count either way
+  if (/^\d{1,4}$/.test(t)) return null;          // bare numbers (calendar days, years)
+  if (OCR_GOOD.test(t) || SHORT_WORDS.has(t.toLowerCase())) return true;
+  if (/^\p{L}{3,}$/u.test(t) && (/^\p{Lu}?\p{Ll}+$/u.test(t) || /^\p{Lu}+$/u.test(t))) return true; // Word, word, WORD
+  if (/^\p{L}+['’]\p{L}+$/u.test(t)) return true;  // O'side, Paul's
+  return false;
+}
+export function cleanOcrText(text) {
+  return (text || "").split(/\n/).filter((line) => {
+    const marks = line.trim().split(/\s+/).map(ocrWord).filter((x) => x !== null);
+    if (!marks.length) return false;
+    const good = marks.filter(Boolean).length;
+    return marks.length === 1 ? good === 1 : good / marks.length >= 0.6;
+  }).join("\n");
 }
 
 const GENERIC_TRAILS = new Set(["trail", "bike path", "main trail", "loop trail", "nature trail", "service road", "fire road",
@@ -142,21 +165,28 @@ function findMentions(text, postDate, matchers) {
 
   const taken = [];
   const hhmm = (h, mi, ap) => { h = +h % 12 + (ap.toLowerCase() === "p" ? 12 : 0); return `${String(h).padStart(2, "0")}:${mi || "00"}`; };
+  const plausible = (t) => { const h = +t.slice(0, 2); return h >= 5 && h < 22; }; // clubs don't meet 10 PM–5 AM
   for (const m of text.matchAll(RANGE_RE)) {
     // "6-7pm": the start takes the end's am/pm unless that would put the start after the end
     let ap = m[5];
     if (ap.toLowerCase() === "p" && +m[1] % 12 > +m[3] % 12) ap = "a";
-    times.push({ at: m.index, time: hhmm(m[1], m[2], ap) });
     taken.push([m.index, m.index + m[0].length]);
+    const t = hhmm(m[1], m[2], ap);
+    if (plausible(t)) times.push({ at: m.index, time: t });
   }
   const free = (i) => !taken.some(([a, b]) => i >= a && i < b);
-  for (const m of text.matchAll(TIME_RE)) if (free(m.index)) { times.push({ at: m.index, time: hhmm(m[1], m[2], m[3] || m[4]) }); taken.push([m.index, m.index + m[0].length]); }
+  for (const m of text.matchAll(TIME_RE)) if (free(m.index)) {
+    taken.push([m.index, m.index + m[0].length]);
+    const t = hhmm(m[1], m[2], m[3] || m[4]);
+    if (plausible(t)) times.push({ at: m.index, time: t });
+  }
   const anyPm = /\d\s*p\.?\s?m/i.test(text), anyAm = /\d\s*a\.?\s?m/i.test(text);
   for (const m of text.matchAll(BARE_TIME_RE)) if (free(m.index)) {
     const h = +m[1];
     // No am/pm written: runs before 5 are afternoon; otherwise follow the rest of the post, else guess
     const ap = h === 12 || h <= 4 ? "p" : anyPm && !anyAm ? "p" : anyAm && !anyPm ? "a" : /morning|sunrise|coffee/i.test(text) ? "a" : "p";
-    times.push({ at: m.index, time: hhmm(m[1], m[2], ap), guessed: true });
+    const t = hhmm(m[1], m[2], ap);
+    if (plausible(t)) times.push({ at: m.index, time: t, guessed: true });
   }
   for (const m of text.matchAll(NOON_RE)) {
     const w = m[1].toLowerCase();
@@ -207,7 +237,8 @@ function resolvePlace(p, home) {
  * @param {object} o.matchers    from buildMatchers()
  * @param {[number,number]} [o.home] club's usual area, to pick between same-named trails
  */
-export function parsePost({ text, postedAt = new Date(), today = pacificDate(), matchers, home = null, strict = false }) {
+export function parsePost({ text, postedAt = new Date(), today = pacificDate(), matchers, home = null, strict = false, needTime = false }) {
+  // needTime (for Instagram): a run must say when it starts, so calendar grids and photos don't become runs
   // strict (for long web pages): a run needs its own time; nothing is borrowed from elsewhere on the page
   text = (text || "").replace(/\r/g, "");
   const postDate = pacificDate(postedAt);
@@ -242,6 +273,7 @@ export function parsePost({ text, postedAt = new Date(), today = pacificDate(), 
     // A cancelled run keeps only what its own sentence says
     const t = times.find(inSeg) || [...times].reverse().find(before) || (!strict && !cancelled && onlyTime.length === 1 ? onlyTime[0] : null);
     if (strict && !t) return;
+    if (needTime && !t && !cancelled && !g.days.some((d) => d.when)) return;
     if (NOT_A_RUN_RE.test(segText) && !/\brun\b/i.test(segText)) return;
     const segPlaces = places.filter(inSeg);
     // Prefer a spot right after the day, then one earlier in the same sentence, then anything later

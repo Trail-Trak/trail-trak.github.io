@@ -1,5 +1,5 @@
 // TrailTrak app: trail map, highlights, and which clubs meet where this week.
-import { buildMatchers, parsePost, pacificDate, weekWindow, dowOf, DOW, daysBetween, TAGS, distanceRange } from "./parser.js";
+import { buildMatchers, parsePost, pacificDate, weekWindow, dowOf, DOW, daysBetween, TAGS, distanceRange, cleanOcrText } from "./parser.js";
 
 const CLUB_COLORS = ["#f25c05", "#6a4c93", "#d99a00", "#3e8e5e", "#d6336c", "#1b7f9e", "#b5541b", "#8e5cc4",
   "#c9184a", "#2a9d8f", "#e76f51", "#5e60ce", "#7a9e3e", "#c2410c", "#9d4edd", "#0f766e"];
@@ -595,7 +595,7 @@ async function readPost() {
       const { data } = await window.Tesseract.recognize(addState.file, "eng", {
         logger: (m) => { if (m.status === "recognizing text") prog.firstElementChild.style.width = Math.round(m.progress * 100) + "%"; },
       });
-      addState.ocrText = data.text;
+      addState.ocrText = cleanOcrText(data.text);
       prog.hidden = true;
     }
     const clubId = $("#aClub").value;

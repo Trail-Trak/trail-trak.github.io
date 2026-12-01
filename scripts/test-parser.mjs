@@ -1,6 +1,6 @@
 // Checks the post reader against realistic captions.  npm test
 import { readFileSync } from "node:fs";
-import { buildMatchers, parsePost, distanceIn, distanceRange, tagsIn } from "../parser.js";
+import { buildMatchers, parsePost, distanceIn, distanceRange, tagsIn, cleanOcrText } from "../parser.js";
 
 const places = JSON.parse(readFileSync("data/places.json", "utf8")).places;
 // A fixed sample, so the tests don't change when the trail data is rebuilt
@@ -52,6 +52,23 @@ eq("range of 4 or 6 mi", distanceRange("4 or 6 mi along Sunset Cliffs"), [4, 6])
 eq("range of 3–5 mi", distanceRange("3–5 mi"), [3, 5]);
 eq("tags", tagsIn("Trail run then beers at the taproom, dogs welcome! All paces"), ["trail", "beer", "dogs", "social"]);
 eq("trailhead is not a trail tag", tagsIn("meet at the trailhead"), []);
+
+// ---- From the first real Instagram run (Dec 1 2026, a Tuesday): what went wrong, and what went right ----
+const dec = (label, text, expect, opts = {}) => {
+  const ev = parsePost({ text, postedAt: "2026-12-01T18:00:00Z", today: "2026-12-01", matchers, needTime: true, ...opts });
+  eq(label, ev.map((e) => `${e.date} ${e.time ?? e.when ?? "?"} ${e.place?.name ?? "?"}${e.cancelled ? " CANCELLED" : ""}`), expect);
+};
+const photoNoise = "PA a CE ET el PE Thm Ra eS Ts TR Ra eT SHE TUE ne Re a RE » Et IL 1\nASA WEE SR LLR FY VF Sul) Col AT fg BED x Sat £9 0s 3 pr 0 JN LG ESTE\n-— ar’ i Fri Tp » v A eS 4 [3 NE Sg + IRA] NA I SpA) 7”. re ts) a 3 X";
+eq("OCR noise from a photo is dropped", cleanOcrText(photoNoise), "");
+dec("OCR noise gives no runs", cleanOcrText(photoNoise), []);
+const flyer = "THIS WEEK\nTUESDAY 12/1 6PM\nRose Canyon Trail\nTHURSDAY 12/3 5:30AM\nCowles Mountain";
+eq("clean flyer text is kept whole", cleanOcrText(flyer), flyer);
+dec("a 2 AM time is ignored", "Sat 2a meet at Fiesta Island", []);
+dec("calendar grid without times gives no runs", cleanOcrText("Sun Mon Tue Wed Thu Fri Sat\n01 02 03 04 05 06 07\nCarlsbad O'side Run"), []);
+dec("'sad to cancel' is a cancellation", "We’re quite sad to cancel our first December run tomorrow (Wednesday) due to the rain.", ["2026-12-02 ? ? CANCELLED"]);
+dec("November Project caption", "WEDNESDAY, December 2nd • 6:29AM Bea Evanson Fountain, Balboa Park. Free, all fitness levels", ["2026-12-02 06:29 Balboa Park"]);
+dec("'tonight' counts as a time", "See you tonight for Track at UCSD", ["2026-12-01 evening UCSD Triton Track"]);
+dec("PB Run Club caption with 8:30a", "Saturday 5K\nSt. Paul’s – 1376 Felspar St \\ 8:30a\nDistance \\ 5K", ["2026-12-05 08:30 1376 Felspar St"]);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

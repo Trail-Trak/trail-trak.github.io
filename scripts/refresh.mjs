@@ -20,7 +20,7 @@
 //   ONLY=club-id      refresh just one club (for testing)
 
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
-import { buildMatchers, parsePost, pacificDate, weekWindow, dowOf, DOW } from "../parser.js";
+import { buildMatchers, parsePost, pacificDate, weekWindow, dowOf, DOW, cleanOcrText } from "../parser.js";
 
 const IG_TOKEN = process.env.IG_ACCESS_TOKEN || "";
 const IG_USER = process.env.IG_USER_ID || "";
@@ -89,7 +89,8 @@ async function postText(m) {
     const t = await ocr(id, u);
     if (t) ocrTexts.push(t);
   }
-  return { caption: m.caption || "", ocr: ocrTexts.join("\n") };
+  // Cached OCR text is cleaned here too, so old cache entries benefit without re-reading the images
+  return { caption: m.caption || "", ocr: cleanOcrText(ocrTexts.join("\n")) };
 }
 
 // ---------- club websites ----------
@@ -133,8 +134,8 @@ for (const club of clubs) {
   const homePlace = (club.usual || []).map((u) => placeOf(u.place)).find((p) => p?.lat);
   const home = homePlace ? [homePlace.lat, homePlace.lng] : null;
   const found = [];
-  const read = (text, postedAt, source, strict = false) => {
-    const evs = parsePost({ text, postedAt, today, matchers, home, strict });
+  const read = (text, postedAt, source, { strict = false, needTime = false } = {}) => {
+    const evs = parsePost({ text, postedAt, today, matchers, home, strict, needTime });
     for (const e of evs) found.push({ ...e, source });
     return evs.length;
   };
@@ -148,7 +149,7 @@ for (const club of clubs) {
         for (const m of posts) {
           const { caption, ocr: ocrText } = await postText(m);
           const n = read(`${caption}\n${ocrText}`, m.timestamp,
-            { type: "instagram", url: m.permalink, postedAt: m.timestamp, label: `Instagram post by @${handle}`, ocr: !!ocrText });
+            { type: "instagram", url: m.permalink, postedAt: m.timestamp, label: `Instagram post by @${handle}`, ocr: !!ocrText }, { needTime: true });
           console.log(`  post ${m.timestamp.slice(0, 10)}: ${n} run(s)${ocrText ? " (incl. image text)" : ""}`);
         }
         break; // main handle worked
@@ -164,7 +165,7 @@ for (const club of clubs) {
 
   if (club.website) {
     try {
-      const n = read(await websiteText(club.website), now, { type: "website", url: club.website, label: "Club website" }, true);
+      const n = read(await websiteText(club.website), now, { type: "website", url: club.website, label: "Club website" }, { strict: true });
       st.website = "ok";
       console.log(`  website: ${n} run(s)`);
     } catch (e) {
