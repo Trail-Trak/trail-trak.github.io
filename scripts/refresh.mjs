@@ -20,7 +20,7 @@
 //   ONLY=club-id      refresh just one club (for testing)
 
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
-import { buildMatchers, parsePost, pacificDate, weekWindow, dowOf, DOW, cleanOcrText } from "../parser.js";
+import { buildMatchers, parsePost, pacificDate, weekWindow, dowOf, DOW, cleanOcrText, mergeSameRuns } from "../parser.js";
 
 const IG_TOKEN = process.env.IG_ACCESS_TOKEN || "";
 const IG_USER = process.env.IG_USER_ID || "";
@@ -182,11 +182,7 @@ for (const club of clubs) {
   const usual = usualEvents(club);
   const coveredDates = new Set(found.map((e) => e.date));
   const merged = [...usual.filter((u) => !coveredDates.has(u.date))];
-  const seen = new Set();
-  for (const e of found) {
-    const key = `${e.date}|${e.time}|${e.place?.name}|${e.cancelled}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
+  for (const e of mergeSameRuns(found)) {
     // No place in the post? Use the usual spot for that weekday.
     if (!e.place) {
       const u = usual.find((x) => x.date === e.date && (!e.time || x.time === e.time)) || usual.find((x) => x.date === e.date);

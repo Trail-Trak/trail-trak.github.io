@@ -1,6 +1,6 @@
 // Checks the post reader against realistic captions.  npm test
 import { readFileSync } from "node:fs";
-import { buildMatchers, parsePost, distanceIn, distanceRange, tagsIn, cleanOcrText } from "../parser.js";
+import { buildMatchers, parsePost, distanceIn, distanceRange, tagsIn, cleanOcrText, mergeSameRuns } from "../parser.js";
 
 const places = JSON.parse(readFileSync("data/places.json", "utf8")).places;
 // A fixed sample, so the tests don't change when the trail data is rebuilt
@@ -69,6 +69,15 @@ dec("'sad to cancel' is a cancellation", "We’re quite sad to cancel our first 
 dec("November Project caption", "WEDNESDAY, December 2nd • 6:29AM Bea Evanson Fountain, Balboa Park. Free, all fitness levels", ["2026-12-02 06:29 Balboa Park"]);
 dec("'tonight' counts as a time", "See you tonight for Track at UCSD", ["2026-12-01 evening UCSD Triton Track"]);
 dec("PB Run Club caption with 8:30a", "Saturday 5K\nSt. Paul’s – 1376 Felspar St \\ 8:30a\nDistance \\ 5K", ["2026-12-05 08:30 1376 Felspar St"]);
+
+// Caption and image of one Santa Mujeres post: same run, only the caption names the place
+const capRun = { date: "2026-12-03", time: "18:00", cancelled: false, place: { name: "Balboa Park" }, tags: ["walkers"], trailIds: ["t488"] };
+const imgRun = { date: "2026-12-03", time: "18:00", cancelled: false, place: null, tags: ["social"], trailIds: [] };
+const other = { date: "2026-12-03", time: "18:00", cancelled: false, place: { name: "Oceanside Pier" }, tags: [], trailIds: [] };
+const show = (rs) => rs.map((r) => `${r.date} ${r.time} ${r.place?.name ?? "?"} [${r.tags.join(",")}]`);
+eq("caption + image of one run make one run", show(mergeSameRuns([capRun, imgRun])), ["2026-12-03 18:00 Balboa Park [walkers,social]"]);
+eq("place-less copy first still takes the place", show(mergeSameRuns([imgRun, capRun])), ["2026-12-03 18:00 Balboa Park [social,walkers]"]);
+eq("same time, different places stay apart", show(mergeSameRuns([capRun, other])).length, 2);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

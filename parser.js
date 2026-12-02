@@ -105,6 +105,24 @@ export function cleanOcrText(text) {
   }).join("\n");
 }
 
+/** One run per day and time. A post's caption and its image often describe the same run, sometimes
+ *  only one of them naming the place: a copy without a place joins the one with a place.
+ *  Two runs at the same time in different named places stay separate (e.g. two meetups). */
+export function mergeSameRuns(runs) {
+  const out = [];
+  for (const r of runs) {
+    const when = r.time ?? r.when ?? "";
+    const twin = out.find((o) => o.date === r.date && (o.time ?? o.when ?? "") === when && o.cancelled === r.cancelled &&
+      (!o.place || !r.place || o.place.name === r.place.name));
+    if (!twin) { out.push({ ...r }); continue; }
+    if (!twin.place && r.place) Object.assign(twin, { place: r.place, confidence: r.confidence, snippet: r.snippet, source: r.source });
+    twin.tags = [...new Set([...(twin.tags || []), ...(r.tags || [])])];
+    twin.trailIds = [...new Set([...(twin.trailIds || []), ...(r.trailIds || [])])];
+    twin.distance ||= r.distance;
+  }
+  return out;
+}
+
 const GENERIC_TRAILS = new Set(["trail", "bike path", "main trail", "loop trail", "nature trail", "service road", "fire road",
   "the loop", "loop", "walking path", "access road", "connector trail", "canyon trail", "ridge trail", "creek trail", "river trail",
   "beach trail", "lake trail", "park trail", "perimeter trail", "multi-use trail", "bikeway", "boardwalk", "promenade", "fitness trail"]);
