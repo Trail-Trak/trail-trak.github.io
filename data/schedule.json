@@ -1,21 +1,21 @@
 {
- "generatedAt": "2026-12-09T20:56:31.010Z",
- "today": "2026-12-09",
+ "generatedAt": "2026-12-10T09:51:35.226Z",
+ "today": "2026-12-10",
  "window": [
-  "2026-12-09",
   "2026-12-10",
   "2026-12-11",
   "2026-12-12",
   "2026-12-13",
   "2026-12-14",
-  "2026-12-15"
+  "2026-12-15",
+  "2026-12-16"
  ],
  "instagram": "on",
  "ocr": true,
  "clubs": [
   {
    "id": "tuesdays-waterfront",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@tuesdayswaterfrontrun",
    "website": "skipped",
    "posts": 6,
@@ -24,7 +24,7 @@
   },
   {
    "id": "sixrun9",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@sixrun9",
    "website": "skipped",
    "posts": 1,
@@ -33,7 +33,7 @@
   },
   {
    "id": "ob-run-club",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@obrunclub",
    "website": "skipped",
    "posts": 1,
@@ -42,16 +42,16 @@
   },
   {
    "id": "pb-run-club",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@pbrunclub",
    "website": "ok",
    "posts": 4,
-   "found": 3,
+   "found": 2,
    "errors": []
   },
   {
    "id": "milestone",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@milestonerunning",
    "website": "skipped",
    "posts": 1,
@@ -60,16 +60,16 @@
   },
   {
    "id": "seek-beer",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@seekbeer_runclub",
    "website": "skipped",
-   "posts": 1,
+   "posts": 2,
    "found": 0,
    "errors": []
   },
   {
    "id": "sd-trail-runners",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@sdtrailrunners",
    "website": "skipped",
    "posts": 3,
@@ -78,16 +78,16 @@
   },
   {
    "id": "frwsd",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@f_r_w_s_d",
    "website": "ok",
-   "posts": 6,
+   "posts": 7,
    "found": 4,
    "errors": []
   },
   {
    "id": "black-men-run",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@blackmenrunsd",
    "website": "skipped",
    "posts": 2,
@@ -96,7 +96,7 @@
   },
   {
    "id": "santa-mujeres",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@santamujeresrc",
    "website": "skipped",
    "posts": 13,
@@ -105,7 +105,7 @@
   },
   {
    "id": "la-jolla-rc",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@ljrunclub",
    "website": "skipped",
    "posts": 0,
@@ -114,7 +114,7 @@
   },
   {
    "id": "lj-track-club",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@ljtrackclub",
    "website": "skipped",
    "posts": 2,
@@ -123,7 +123,7 @@
   },
   {
    "id": "lez-run",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@lezrunsd",
    "website": "skipped",
    "posts": 0,
@@ -132,7 +132,7 @@
   },
   {
    "id": "adams-rc",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@adamsrclub",
    "website": "skipped",
    "posts": 1,
@@ -143,16 +143,16 @@
   },
   {
    "id": "november-project",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@novemberprojectsd",
    "website": "skipped",
    "posts": 3,
-   "found": 2,
+   "found": 0,
    "errors": []
   },
   {
    "id": "urban-trail-runners",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@urbantrailrunnerssd",
    "website": "skipped",
    "posts": 0,
@@ -161,7 +161,7 @@
   },
   {
    "id": "waterfront-social",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "error",
    "website": "skipped",
    "posts": 0,
@@ -172,7 +172,7 @@
   },
   {
    "id": "fleet-feet",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@fleetfeetsandiego",
    "website": "ok",
    "posts": 0,
@@ -181,7 +181,7 @@
   },
   {
    "id": "coastal-rc",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@coastal.runclub",
    "website": "ok",
    "posts": 1,
@@ -190,7 +190,7 @@
   },
   {
    "id": "encinitas-rc",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@encinitasrunclub",
    "website": "skipped",
    "posts": 0,
@@ -199,7 +199,7 @@
   },
   {
    "id": "trailblazers-nc",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "skipped",
    "website": "ok",
    "posts": 0,
@@ -208,7 +208,7 @@
   },
   {
    "id": "carlsbad-coastal",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "error",
    "website": "skipped",
    "posts": 0,
@@ -219,7 +219,7 @@
   },
   {
    "id": "carlsbad-rc",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@carlsbadrunclub.official",
    "website": "skipped",
    "posts": 0,
@@ -228,7 +228,7 @@
   },
   {
    "id": "south-o",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@southorunclub",
    "website": "ok",
    "posts": 1,
@@ -237,7 +237,7 @@
   },
   {
    "id": "los-guapos",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "error",
    "website": "skipped",
    "posts": 0,
@@ -248,7 +248,7 @@
   },
   {
    "id": "nobody-cares",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@nobodycaresrunclub",
    "website": "ok",
    "posts": 0,
@@ -257,7 +257,7 @@
   },
   {
    "id": "chismosas",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@chismosasrunclub",
    "website": "skipped",
    "posts": 2,
@@ -266,7 +266,7 @@
   },
   {
    "id": "ultrabuds",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@ultrabuds",
    "website": "skipped",
    "posts": 2,
@@ -275,7 +275,7 @@
   },
   {
    "id": "sd-girls-rc",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@sdgirlsrun",
    "website": "skipped",
    "posts": 5,
@@ -286,7 +286,7 @@
   },
   {
    "id": "birch-road",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "error",
    "website": "skipped",
    "posts": 0,
@@ -297,16 +297,16 @@
   },
   {
    "id": "chula-vista-rc",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@chulavistarunclub",
    "website": "skipped",
-   "posts": 1,
+   "posts": 2,
    "found": 0,
    "errors": []
   },
   {
    "id": "run-dirty",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "error",
    "website": "skipped",
    "posts": 0,
@@ -318,7 +318,7 @@
   },
   {
    "id": "sby-trail",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@sbytrailrunners",
    "website": "skipped",
    "posts": 3,
@@ -327,25 +327,25 @@
   },
   {
    "id": "sd-track-club",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@sandiegotrackclub",
    "website": "ok",
-   "posts": 6,
+   "posts": 7,
    "found": 4,
    "errors": []
   },
   {
    "id": "body-art",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@bodyartrunclub",
    "website": "skipped",
-   "posts": 8,
+   "posts": 6,
    "found": 2,
    "errors": []
   },
   {
    "id": "reluctant-runners",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@sdreluctantrunners",
    "website": "ok",
    "posts": 1,
@@ -354,16 +354,16 @@
   },
   {
    "id": "i-hate-trail",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@ihatetrailrunningrc",
    "website": "skipped",
    "posts": 8,
-   "found": 1,
+   "found": 0,
    "errors": []
   },
   {
    "id": "latinos-run",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "error",
    "website": "skipped",
    "posts": 0,
@@ -374,7 +374,7 @@
   },
   {
    "id": "allways-ready",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@allwaysreadyactive",
    "website": "ok",
    "posts": 0,
@@ -383,7 +383,7 @@
   },
   {
    "id": "tecolote-trails-ales",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "skipped",
    "website": "skipped",
    "posts": 0,
@@ -392,7 +392,7 @@
   },
   {
    "id": "double-peak",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "skipped",
    "website": "skipped",
    "posts": 0,
@@ -401,7 +401,7 @@
   },
   {
    "id": "pacific-coast-rc",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "skipped",
    "website": "skipped",
    "posts": 0,
@@ -410,7 +410,7 @@
   },
   {
    "id": "sunday-runday",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@sundayrundayclub",
    "website": "skipped",
    "posts": 0,
@@ -419,7 +419,7 @@
   },
   {
    "id": "long-run-sunday",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@longrunsundaysd",
    "website": "skipped",
    "posts": 5,
@@ -428,7 +428,7 @@
   },
   {
    "id": "we-run-sd",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@werun_sd",
    "website": "skipped",
    "posts": 1,
@@ -437,7 +437,7 @@
   },
   {
    "id": "baddies",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@baddiesrun_sd",
    "website": "skipped",
    "posts": 1,
@@ -446,7 +446,7 @@
   },
   {
    "id": "mikkeller",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "error",
    "website": "skipped",
    "posts": 0,
@@ -457,7 +457,7 @@
   },
   {
    "id": "earthbound",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@earthbound.trail",
    "website": "skipped",
    "posts": 0,
@@ -466,478 +466,17 @@
   },
   {
    "id": "run-north-county",
-   "checked": "2026-12-09T20:56:31.010Z",
+   "checked": "2026-12-10T09:51:35.226Z",
    "instagram": "@run_north_county",
    "website": "error",
    "posts": 10,
-   "found": 7,
+   "found": 6,
    "errors": [
     "website: HTTP 404"
    ]
   }
  ],
  "events": [
-  {
-   "date": "2026-12-09",
-   "time": "05:00",
-   "when": null,
-   "place": {
-    "name": "Mission Trails Visitor Center",
-    "lat": 32.818,
-    "lng": -117.0566,
-    "approx": false,
-    "kind": "place"
-   },
-   "trailIds": [],
-   "distance": null,
-   "tags": [
-    "trail"
-   ],
-   "cancelled": false,
-   "confidence": "usual",
-   "source": {
-    "type": "usual",
-    "label": "Usual schedule from run club guides"
-   },
-   "clubId": "sd-trail-runners",
-   "id": "sd-trail-runners-2026-12-09-05:00-11"
-  },
-  {
-   "date": "2026-12-09",
-   "time": "06:29",
-   "when": "morning",
-   "timeGuessed": false,
-   "place": {
-    "name": "Balboa Park",
-    "lat": 32.7313,
-    "lng": -117.1497,
-    "approx": false,
-    "kind": "place"
-   },
-   "trailIds": [],
-   "cancelled": false,
-   "confidence": "high",
-   "distance": null,
-   "tags": [
-    "workout"
-   ],
-   "snippet": "Tomorrow morning (",
-   "source": {
-    "type": "instagram",
-    "url": "https://www.instagram.com/p/DgsONiYNWVw/",
-    "postedAt": "2026-12-08T14:30:04+0000",
-    "label": "Instagram post by @novemberprojectsd",
-    "ocr": true
-   },
-   "clubId": "november-project",
-   "id": "november-project-2026-12-09-06:29-26"
-  },
-  {
-   "date": "2026-12-09",
-   "time": "17:00",
-   "when": null,
-   "timeGuessed": false,
-   "place": {
-    "name": "Oceanside Pier",
-    "lat": 33.1935,
-    "lng": -117.387,
-    "approx": false,
-    "kind": "place"
-   },
-   "trailIds": [],
-   "cancelled": false,
-   "confidence": "high",
-   "distance": null,
-   "tags": [
-    "beer",
-    "social"
-   ],
-   "snippet": "See you every Wednesday at 5p and",
-   "source": {
-    "type": "instagram",
-    "url": "https://www.instagram.com/p/DgiiBOYGx6M/",
-    "postedAt": "2026-12-04T20:10:01+0000",
-    "label": "Instagram post by @southorunclub",
-    "ocr": true
-   },
-   "clubId": "south-o",
-   "id": "south-o-2026-12-09-17:00-37"
-  },
-  {
-   "date": "2026-12-09",
-   "time": "17:45",
-   "when": null,
-   "timeGuessed": false,
-   "place": null,
-   "trailIds": [],
-   "cancelled": false,
-   "confidence": "high",
-   "distance": "5K max",
-   "tags": [
-    "social"
-   ],
-   "snippet": "Wed, Dec 9 · 5:45 PM PST \n Location visible to members \n 9 attendees \n This content is available only to members\n Santa Run- Pacific Beach",
-   "source": {
-    "type": "website",
-    "url": "https://www.meetup.com/San-Diego-Reluctant-Runners",
-    "label": "Club website"
-   },
-   "clubId": "reluctant-runners",
-   "id": "reluctant-runners-2026-12-09-17:45-60"
-  },
-  {
-   "date": "2026-12-09",
-   "time": "17:45",
-   "when": null,
-   "timeGuessed": false,
-   "place": {
-    "name": "Liberty Station",
-    "lat": 32.7385,
-    "lng": -117.214,
-    "approx": false,
-    "kind": "place"
-   },
-   "trailIds": [],
-   "cancelled": false,
-   "confidence": "high",
-   "distance": null,
-   "tags": [
-    "social"
-   ],
-   "snippet": "LEER Liberty Station Wednesdays: 5:45 PM\n[le3l MONIKER COMMONS LOT C",
-   "source": {
-    "type": "instagram",
-    "url": "https://www.instagram.com/p/Dgc9-WhtTwd/",
-    "postedAt": "2026-12-02T16:19:52+0000",
-    "label": "Instagram post by @werun_sd",
-    "ocr": true
-   },
-   "clubId": "we-run-sd",
-   "id": "we-run-sd-2026-12-09-17:45-72"
-  },
-  {
-   "date": "2026-12-09",
-   "time": "18:00",
-   "when": null,
-   "timeGuessed": false,
-   "place": {
-    "name": "1376 Felspar St",
-    "lat": 32.7966,
-    "lng": -117.2468,
-    "approx": true,
-    "kind": "place"
-   },
-   "trailIds": [],
-   "cancelled": false,
-   "confidence": "high",
-   "distance": "5K",
-   "tags": [
-    "social",
-    "coffee",
-    "beer"
-   ],
-   "snippet": "Today’s agenda: Make new friends at run club 👯\n\nFirst time coming to PBRC? Download Heylo & join our community! (Link in bio). All other details are below ⬇️\n\n",
-   "source": {
-    "type": "instagram",
-    "url": "https://www.instagram.com/p/DgvBye-o_kp/",
-    "postedAt": "2026-12-09T16:39:15+0000",
-    "label": "Instagram post by @pbrunclub",
-    "ocr": true
-   },
-   "clubId": "pb-run-club",
-   "id": "pb-run-club-2026-12-09-18:00-5"
-  },
-  {
-   "date": "2026-12-09",
-   "time": "18:00",
-   "when": null,
-   "place": {
-    "name": "Milestone Running North Park",
-    "lat": 32.748,
-    "lng": -117.13,
-    "approx": true,
-    "kind": "place"
-   },
-   "trailIds": [],
-   "distance": "3–5 mi",
-   "tags": [
-    "social"
-   ],
-   "cancelled": false,
-   "confidence": "usual",
-   "source": {
-    "type": "usual",
-    "label": "Usual schedule from run club guides"
-   },
-   "clubId": "milestone",
-   "id": "milestone-2026-12-09-18:00-8"
-  },
-  {
-   "date": "2026-12-09",
-   "time": "18:00",
-   "when": null,
-   "place": {
-    "name": "Cardiff by the Sea",
-    "lat": 33.0182,
-    "lng": -117.28,
-    "approx": false,
-    "kind": "place"
-   },
-   "trailIds": [],
-   "distance": null,
-   "tags": [
-    "coffee",
-    "social"
-   ],
-   "cancelled": false,
-   "confidence": "usual",
-   "source": {
-    "type": "usual",
-    "label": "Usual schedule from run club guides"
-   },
-   "clubId": "coastal-rc",
-   "id": "coastal-rc-2026-12-09-18:00-30"
-  },
-  {
-   "date": "2026-12-09",
-   "time": "18:00",
-   "when": null,
-   "place": {
-    "name": "Carlsbad Village",
-    "lat": 33.16,
-    "lng": -117.35,
-    "approx": false,
-    "kind": "place"
-   },
-   "trailIds": [],
-   "distance": "coastal 5K",
-   "tags": [
-    "social"
-   ],
-   "cancelled": false,
-   "confidence": "usual",
-   "source": {
-    "type": "usual",
-    "label": "Usual schedule from run club guides"
-   },
-   "clubId": "carlsbad-rc",
-   "id": "carlsbad-rc-2026-12-09-18:00-36"
-  },
-  {
-   "date": "2026-12-09",
-   "time": "18:00",
-   "when": null,
-   "place": null,
-   "trailIds": [],
-   "distance": null,
-   "tags": [
-    "social"
-   ],
-   "cancelled": false,
-   "confidence": "usual",
-   "source": {
-    "type": "usual",
-    "label": "Usual schedule from run club guides"
-   },
-   "clubId": "nobody-cares",
-   "id": "nobody-cares-2026-12-09-18:00-41"
-  },
-  {
-   "date": "2026-12-09",
-   "time": "18:00",
-   "when": null,
-   "place": {
-    "name": "Memorial Park Chula Vista",
-    "lat": 32.6403,
-    "lng": -117.0822,
-    "approx": false,
-    "kind": "place"
-   },
-   "trailIds": [],
-   "distance": "2 mi walk · 5K walk/run · 4–5 mi run",
-   "tags": [
-    "walkers",
-    "social"
-   ],
-   "cancelled": false,
-   "confidence": "usual",
-   "source": {
-    "type": "usual",
-    "label": "Usual schedule from run club guides"
-   },
-   "clubId": "chula-vista-rc",
-   "id": "chula-vista-rc-2026-12-09-18:00-50"
-  },
-  {
-   "date": "2026-12-09",
-   "time": "18:00",
-   "when": null,
-   "timeGuessed": false,
-   "place": {
-    "name": "Morley Field",
-    "lat": 32.743,
-    "lng": -117.139,
-    "approx": false,
-    "kind": "place"
-   },
-   "trailIds": [],
-   "cancelled": false,
-   "confidence": "high",
-   "distance": "5K to 20 mi",
-   "tags": [
-    "trail",
-    "long",
-    "dogs"
-   ],
-   "snippet": "4,4,¢ tonext (2 ¥ December 9th. SEEEEERINEN\ni Instead of the Monthly Hard, yn\newe oa we will be at oh\n, Q MORLEY FIELD 380°\"\nDOG PARK A 1%\n(© 6PM START | R* 6:1",
-   "source": {
-    "type": "instagram",
-    "url": "https://www.instagram.com/p/Dgbjy5ym0BX/",
-    "postedAt": "2026-12-02T03:11:35+0000",
-    "label": "Instagram post by @ihatetrailrunningrc",
-    "ocr": true
-   },
-   "clubId": "i-hate-trail",
-   "id": "i-hate-trail-2026-12-09-18:00-62"
-  },
-  {
-   "date": "2026-12-09",
-   "time": "18:00",
-   "when": null,
-   "place": {
-    "name": "Best Pizza and Brew, Clairemont",
-    "lat": 32.816,
-    "lng": -117.1805,
-    "approx": true,
-    "kind": "place"
-   },
-   "trailIds": [],
-   "distance": "6–8 mi, mostly trail",
-   "tags": [
-    "trail",
-    "beer"
-   ],
-   "cancelled": false,
-   "confidence": "usual",
-   "source": {
-    "type": "usual",
-    "label": "Usual schedule from run club guides"
-   },
-   "clubId": "tecolote-trails-ales",
-   "id": "tecolote-trails-ales-2026-12-09-18:00-65"
-  },
-  {
-   "date": "2026-12-09",
-   "time": "18:15",
-   "when": null,
-   "timeGuessed": false,
-   "place": {
-    "name": "Fleet Feet Carmel Valley",
-    "lat": 32.9563,
-    "lng": -117.1974,
-    "approx": true,
-    "kind": "place"
-   },
-   "trailIds": [],
-   "cancelled": false,
-   "confidence": "high",
-   "distance": "6 mi",
-   "tags": [
-    "social",
-    "trail"
-   ],
-   "snippet": "Join Fleet Feet San Diego for our weekly fun runs every Wednesday evening. Meet at 6:15pm for an easy routes of 2.25, 3.5, 5, or 6 miles through Carmel Valley's",
-   "source": {
-    "type": "website",
-    "url": "https://www.fleetfeet.com/s/sandiego/events",
-    "label": "Club website"
-   },
-   "clubId": "fleet-feet",
-   "id": "fleet-feet-2026-12-09-18:15-29"
-  },
-  {
-   "date": "2026-12-09",
-   "time": "18:30",
-   "when": null,
-   "place": {
-    "name": "Buccaneer Park",
-    "lat": 33.1745,
-    "lng": -117.362,
-    "approx": true,
-    "kind": "place"
-   },
-   "trailIds": [],
-   "distance": null,
-   "tags": [
-    "social"
-   ],
-   "cancelled": false,
-   "confidence": "usual",
-   "source": {
-    "type": "usual",
-    "label": "Usual schedule from run club guides"
-   },
-   "clubId": "pacific-coast-rc",
-   "id": "pacific-coast-rc-2026-12-09-18:30-67"
-  },
-  {
-   "date": "2026-12-09",
-   "time": null,
-   "when": "evening",
-   "place": {
-    "name": "Morley Field",
-    "lat": 32.743,
-    "lng": -117.139,
-    "approx": false,
-    "kind": "place"
-   },
-   "trailIds": [],
-   "distance": null,
-   "tags": [
-    "trail"
-   ],
-   "cancelled": false,
-   "confidence": "usual",
-   "source": {
-    "type": "usual",
-    "label": "Usual schedule from run club guides"
-   },
-   "clubId": "urban-trail-runners",
-   "id": "urban-trail-runners-2026-12-09-evening-27"
-  },
-  {
-   "date": "2026-12-09",
-   "time": null,
-   "when": "sunrise",
-   "timeGuessed": false,
-   "place": {
-    "name": "The Adventure",
-    "lat": 32.9164,
-    "lng": -117.08498,
-    "approx": true,
-    "kind": "trail",
-    "trailId": "t456"
-   },
-   "trailIds": [
-    "t456"
-   ],
-   "cancelled": false,
-   "confidence": "high",
-   "distance": null,
-   "tags": [
-    "social"
-   ],
-   "snippet": "WEDNESDAY MORNING RUN in\nSolana Beach @ Fletcher Cove\n RUN EARLY with a friendly\ncrew of runners!\n\nOut run the sunrise and join us to run at 5:45 am - Join\na lo",
-   "source": {
-    "type": "instagram",
-    "url": "https://www.instagram.com/p/DguAxdVicDy/",
-    "postedAt": "2026-12-09T07:11:08+0000",
-    "label": "Instagram post by @run_north_county",
-    "ocr": false
-   },
-   "clubId": "run-north-county",
-   "id": "run-north-county-2026-12-09-sunrise-79"
-  },
   {
    "date": "2026-12-10",
    "time": "07:00",
@@ -1431,22 +970,17 @@
     "ocr": true
    },
    "clubId": "run-north-county",
-   "id": "run-north-county-2026-12-11-18:00-81"
+   "id": "run-north-county-2026-12-11-18:00-80"
   },
   {
    "date": "2026-12-12",
    "time": "07:00",
    "when": null,
    "timeGuessed": false,
-   "place": {
-    "name": "1955 Julian Ave, San Diego, CA 92113 ⏰ 7:00 AM",
-    "lat": null,
-    "lng": null,
-    "kind": "text"
-   },
+   "place": null,
    "trailIds": [],
    "cancelled": false,
-   "confidence": "high",
+   "confidence": "medium",
    "distance": null,
    "tags": [
     "women",
@@ -1577,14 +1111,14 @@
    "tags": [
     "social"
    ],
-   "snippet": "Sat, Dec 12 · 7:30 AM PST \n Location visible to members \n 5 attendees \n This content is available only to members\n No Run Just Fun - SDRR Holiday Gathering at M",
+   "snippet": "Sat, Dec 12 · 7:30 AM PST \n Location visible to members \n 6 attendees \n This content is available only to members\n No Run Just Fun - SDRR Holiday Gathering at M",
    "source": {
     "type": "website",
     "url": "https://www.meetup.com/San-Diego-Reluctant-Runners",
     "label": "Club website"
    },
    "clubId": "reluctant-runners",
-   "id": "reluctant-runners-2026-12-12-07:30-61"
+   "id": "reluctant-runners-2026-12-12-07:30-60"
   },
   {
    "date": "2026-12-12",
@@ -1618,7 +1152,7 @@
     "ocr": true
    },
    "clubId": "run-north-county",
-   "id": "run-north-county-2026-12-12-07:30-80"
+   "id": "run-north-county-2026-12-12-07:30-79"
   },
   {
    "date": "2026-12-12",
@@ -2643,6 +2177,414 @@
    },
    "clubId": "sd-track-club",
    "id": "sd-track-club-2026-12-15-evening-54"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "05:00",
+   "when": null,
+   "place": {
+    "name": "Mission Trails Visitor Center",
+    "lat": 32.818,
+    "lng": -117.0566,
+    "approx": false,
+    "kind": "place"
+   },
+   "trailIds": [],
+   "distance": null,
+   "tags": [
+    "trail"
+   ],
+   "cancelled": false,
+   "confidence": "usual",
+   "source": {
+    "type": "usual",
+    "label": "Usual schedule from run club guides"
+   },
+   "clubId": "sd-trail-runners",
+   "id": "sd-trail-runners-2026-12-16-05:00-11"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "06:29",
+   "when": null,
+   "place": {
+    "name": "Spreckels Organ Pavilion",
+    "lat": 32.7296,
+    "lng": -117.1505,
+    "approx": false,
+    "kind": "place"
+   },
+   "trailIds": [],
+   "distance": null,
+   "tags": [
+    "workout"
+   ],
+   "cancelled": false,
+   "confidence": "usual",
+   "source": {
+    "type": "usual",
+    "label": "Usual schedule from run club guides"
+   },
+   "clubId": "november-project",
+   "id": "november-project-2026-12-16-06:29-26"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "17:00",
+   "when": null,
+   "timeGuessed": false,
+   "place": {
+    "name": "Oceanside Pier",
+    "lat": 33.1935,
+    "lng": -117.387,
+    "approx": false,
+    "kind": "place"
+   },
+   "trailIds": [],
+   "cancelled": false,
+   "confidence": "high",
+   "distance": null,
+   "tags": [
+    "beer",
+    "social"
+   ],
+   "snippet": "See you every Wednesday at 5p and",
+   "source": {
+    "type": "instagram",
+    "url": "https://www.instagram.com/p/DgiiBOYGx6M/",
+    "postedAt": "2026-12-04T20:10:01+0000",
+    "label": "Instagram post by @southorunclub",
+    "ocr": true
+   },
+   "clubId": "south-o",
+   "id": "south-o-2026-12-16-17:00-37"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "17:45",
+   "when": null,
+   "timeGuessed": false,
+   "place": {
+    "name": "Liberty Station",
+    "lat": 32.7385,
+    "lng": -117.214,
+    "approx": false,
+    "kind": "place"
+   },
+   "trailIds": [],
+   "cancelled": false,
+   "confidence": "high",
+   "distance": null,
+   "tags": [
+    "social"
+   ],
+   "snippet": "LEER Liberty Station Wednesdays: 5:45 PM\n[le3l MONIKER COMMONS LOT C",
+   "source": {
+    "type": "instagram",
+    "url": "https://www.instagram.com/p/Dgc9-WhtTwd/",
+    "postedAt": "2026-12-02T16:19:52+0000",
+    "label": "Instagram post by @werun_sd",
+    "ocr": true
+   },
+   "clubId": "we-run-sd",
+   "id": "we-run-sd-2026-12-16-17:45-72"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "18:00",
+   "when": null,
+   "timeGuessed": false,
+   "place": {
+    "name": "1376 Felspar St",
+    "lat": 32.7966,
+    "lng": -117.2468,
+    "approx": true,
+    "kind": "place"
+   },
+   "trailIds": [],
+   "cancelled": false,
+   "confidence": "high",
+   "distance": "5K",
+   "tags": [
+    "social",
+    "coffee"
+   ],
+   "snippet": "Wednesdays\n 6:00pm\n 1376 Felspar St\n Social group 5k! After daylight saving ends, bring a headlamp and reflective gear.",
+   "source": {
+    "type": "website",
+    "url": "https://pbrunclub.com",
+    "label": "Club website"
+   },
+   "clubId": "pb-run-club",
+   "id": "pb-run-club-2026-12-16-18:00-5"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "18:00",
+   "when": null,
+   "place": {
+    "name": "Milestone Running North Park",
+    "lat": 32.748,
+    "lng": -117.13,
+    "approx": true,
+    "kind": "place"
+   },
+   "trailIds": [],
+   "distance": "3–5 mi",
+   "tags": [
+    "social"
+   ],
+   "cancelled": false,
+   "confidence": "usual",
+   "source": {
+    "type": "usual",
+    "label": "Usual schedule from run club guides"
+   },
+   "clubId": "milestone",
+   "id": "milestone-2026-12-16-18:00-8"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "18:00",
+   "when": null,
+   "place": {
+    "name": "Cardiff by the Sea",
+    "lat": 33.0182,
+    "lng": -117.28,
+    "approx": false,
+    "kind": "place"
+   },
+   "trailIds": [],
+   "distance": null,
+   "tags": [
+    "coffee",
+    "social"
+   ],
+   "cancelled": false,
+   "confidence": "usual",
+   "source": {
+    "type": "usual",
+    "label": "Usual schedule from run club guides"
+   },
+   "clubId": "coastal-rc",
+   "id": "coastal-rc-2026-12-16-18:00-30"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "18:00",
+   "when": null,
+   "place": {
+    "name": "Carlsbad Village",
+    "lat": 33.16,
+    "lng": -117.35,
+    "approx": false,
+    "kind": "place"
+   },
+   "trailIds": [],
+   "distance": "coastal 5K",
+   "tags": [
+    "social"
+   ],
+   "cancelled": false,
+   "confidence": "usual",
+   "source": {
+    "type": "usual",
+    "label": "Usual schedule from run club guides"
+   },
+   "clubId": "carlsbad-rc",
+   "id": "carlsbad-rc-2026-12-16-18:00-36"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "18:00",
+   "when": null,
+   "place": null,
+   "trailIds": [],
+   "distance": null,
+   "tags": [
+    "social"
+   ],
+   "cancelled": false,
+   "confidence": "usual",
+   "source": {
+    "type": "usual",
+    "label": "Usual schedule from run club guides"
+   },
+   "clubId": "nobody-cares",
+   "id": "nobody-cares-2026-12-16-18:00-41"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "18:00",
+   "when": null,
+   "place": {
+    "name": "Memorial Park Chula Vista",
+    "lat": 32.6403,
+    "lng": -117.0822,
+    "approx": false,
+    "kind": "place"
+   },
+   "trailIds": [],
+   "distance": "2 mi walk · 5K walk/run · 4–5 mi run",
+   "tags": [
+    "walkers",
+    "social"
+   ],
+   "cancelled": false,
+   "confidence": "usual",
+   "source": {
+    "type": "usual",
+    "label": "Usual schedule from run club guides"
+   },
+   "clubId": "chula-vista-rc",
+   "id": "chula-vista-rc-2026-12-16-18:00-50"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "18:00",
+   "when": null,
+   "timeGuessed": false,
+   "place": null,
+   "trailIds": [],
+   "cancelled": false,
+   "confidence": "high",
+   "distance": "5K max",
+   "tags": [
+    "social"
+   ],
+   "snippet": "Wed, Dec 16 · 6:00 PM PST \n Location visible to members \n 12 attendees \n This content is available only to members",
+   "source": {
+    "type": "website",
+    "url": "https://www.meetup.com/San-Diego-Reluctant-Runners",
+    "label": "Club website"
+   },
+   "clubId": "reluctant-runners",
+   "id": "reluctant-runners-2026-12-16-18:00-61"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "18:00",
+   "when": null,
+   "place": null,
+   "trailIds": [],
+   "distance": "5K to 20 mi",
+   "tags": [
+    "trail",
+    "long"
+   ],
+   "cancelled": false,
+   "confidence": "usual",
+   "source": {
+    "type": "usual",
+    "label": "Usual schedule from run club guides"
+   },
+   "clubId": "i-hate-trail",
+   "id": "i-hate-trail-2026-12-16-18:00-62"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "18:00",
+   "when": null,
+   "place": {
+    "name": "Best Pizza and Brew, Clairemont",
+    "lat": 32.816,
+    "lng": -117.1805,
+    "approx": true,
+    "kind": "place"
+   },
+   "trailIds": [],
+   "distance": "6–8 mi, mostly trail",
+   "tags": [
+    "trail",
+    "beer"
+   ],
+   "cancelled": false,
+   "confidence": "usual",
+   "source": {
+    "type": "usual",
+    "label": "Usual schedule from run club guides"
+   },
+   "clubId": "tecolote-trails-ales",
+   "id": "tecolote-trails-ales-2026-12-16-18:00-65"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "18:15",
+   "when": null,
+   "timeGuessed": false,
+   "place": {
+    "name": "Fleet Feet Carmel Valley",
+    "lat": 32.9563,
+    "lng": -117.1974,
+    "approx": true,
+    "kind": "place"
+   },
+   "trailIds": [],
+   "cancelled": false,
+   "confidence": "high",
+   "distance": "6 mi",
+   "tags": [
+    "social",
+    "trail"
+   ],
+   "snippet": "Join Fleet Feet San Diego for our weekly fun runs every Wednesday evening. Meet at 6:15pm for an easy routes of 2.25, 3.5, 5, or 6 miles through Carmel Valley's",
+   "source": {
+    "type": "website",
+    "url": "https://www.fleetfeet.com/s/sandiego/events",
+    "label": "Club website"
+   },
+   "clubId": "fleet-feet",
+   "id": "fleet-feet-2026-12-16-18:15-29"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "18:30",
+   "when": null,
+   "place": {
+    "name": "Buccaneer Park",
+    "lat": 33.1745,
+    "lng": -117.362,
+    "approx": true,
+    "kind": "place"
+   },
+   "trailIds": [],
+   "distance": null,
+   "tags": [
+    "social"
+   ],
+   "cancelled": false,
+   "confidence": "usual",
+   "source": {
+    "type": "usual",
+    "label": "Usual schedule from run club guides"
+   },
+   "clubId": "pacific-coast-rc",
+   "id": "pacific-coast-rc-2026-12-16-18:30-67"
+  },
+  {
+   "date": "2026-12-16",
+   "time": null,
+   "when": "evening",
+   "place": {
+    "name": "Morley Field",
+    "lat": 32.743,
+    "lng": -117.139,
+    "approx": false,
+    "kind": "place"
+   },
+   "trailIds": [],
+   "distance": null,
+   "tags": [
+    "trail"
+   ],
+   "cancelled": false,
+   "confidence": "usual",
+   "source": {
+    "type": "usual",
+    "label": "Usual schedule from run club guides"
+   },
+   "clubId": "urban-trail-runners",
+   "id": "urban-trail-runners-2026-12-16-evening-27"
   }
  ]
 }
