@@ -289,7 +289,7 @@ a { color: var(--lupine); }
 .club-card .ride-pill { margin-top: 0; }
 .pin.bike { border-radius: 9px 9px 9px 3px; }
 .glowkey { display: flex; flex-wrap: wrap; gap: 4px 14px; }
-.glowkey i { display: inline-block; width: 18px; height: 8px; border-radius: 4px; opacity: .65; margin-right: 6px; vertical-align: 1px; }
+.glowkey i { display: inline-block; width: 18px; height: 6px; border-radius: 3px; margin-right: 6px; vertical-align: 1px; }
 @media (max-width: 900px) { .seg button { padding: 7px 10px; font-size: 12.5px; } }
 .tab .badge[hidden] { display: none; }
 @media (max-width: 900px) { /* one swipeable row of chips, so the map stays visible */

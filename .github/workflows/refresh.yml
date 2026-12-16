@@ -63,4 +63,5 @@ jobs:
           git add data/schedule.json data/ocr-cache.json
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Refresh club schedules $(TZ=America/Los_Angeles date '+%a %b %-d %-I:%M %p %Z')"
+          git pull --rebase   # the site may have been updated while this was reading posts
           git push

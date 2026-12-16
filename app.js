@@ -19,9 +19,9 @@ const DIST = {
 };
 // Glow on bike-legal trails: green = mountain, red = road, purple = both
 const RIDE = {
-  mtb: { color: "#22a04a", label: "Mountain bike", short: "Mountain", hint: "dirt, bikes allowed" },
-  road: { color: "#e5263b", label: "Road bike", short: "Road", hint: "paved bike paths" },
-  both: { color: "#7b3fb5", label: "Mountain + road", short: "Both", hint: "hard-packed, or part paved" },
+  mtb: { color: "#178a3c", glow: "#b4e3c1", label: "Mountain bike", short: "Mountain", hint: "dirt, bikes allowed" },
+  road: { color: "#dc1f35", glow: "#f9c0c6", label: "Road bike", short: "Road", hint: "paved bike paths" },
+  both: { color: "#7b3fb5", glow: "#d8c3ee", label: "Mountain + road", short: "Both", hint: "hard-packed, or part paved" },
 };
 
 const state = {
@@ -144,6 +144,7 @@ function attachTrails(e) {
   }
   e.nearTrails = [...ids.entries()].filter(([id]) => state.byId.has(id)).sort((a, b) => a[1] - b[1]).slice(0, 8).map(([id]) => id);
   e.terrain = e.nearTrails.length ? state.byId.get(e.nearTrails[0]).terrain : null;
+  if (e.terrain && rideBikes?.length === 1 && rideBikes[0] === "mtb") e.terrain = "off-road"; // a mountain ride by a paved path is still a dirt ride
   return e;
 }
 function linkEventsToTrails() {
@@ -176,9 +177,19 @@ async function load() {
   state.matchers = buildMatchers(state.places, state.trails.map((t) => ({ id: t.id, name: t.name, center: t.center })));
   collectEvents();
 }
+/** A club the last refresh didn't cover (just added, or no schedule file yet) still shows its usual meetups */
+function usualFor(club) {
+  return (club.usual || []).flatMap((u) => weekWindow(state.today).filter((d) => u.days.includes(DOW[dowOf(d)])).map((date) => {
+    const p = u.place && state.places.find((x) => x.name === u.place);
+    return { date, time: u.time, when: u.when || null, trailIds: [], distance: u.distance || null, tags: u.tags || [], cancelled: false, confidence: "usual", clubId: club.id,
+      place: p ? { name: p.name, lat: p.lat, lng: p.lng, approx: !!p.approx, kind: "place" } : null,
+      ...(isBike(club) ? { bikes: u.bikes || club.bikes } : {}), id: `usual-${club.id}-${date}-${u.time}`, source: { type: "usual", label: "Usual schedule" } };
+  }));
+}
 function collectEvents() {
   const window = new Set(weekWindow(state.today));
-  const fromServer = (state.schedule?.events || []).filter((e) => window.has(e.date));
+  const covered = new Set((state.schedule?.clubs || []).map((c) => c.id));
+  const fromServer = [...(state.schedule?.events || []).filter((e) => window.has(e.date)), ...state.clubs.filter((c) => !covered.has(c.id)).flatMap(usualFor)];
   const local = store.get().filter((e) => window.has(e.date));
   // A run you added on this device replaces the usual-schedule entry for that club and day
   const localKeys = new Set(local.map((e) => e.clubId + e.date));
@@ -200,8 +211,9 @@ function initMap() {
   L.control.zoom({ position: "bottomright" }).addTo(map);
   // Esri Light Gray Canvas: a near-white base with labels on a separate layer above the trails
   const esri = "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/";
+  // Sharp screens load the next zoom level's tiles at half size, so the base map isn't fuzzy
   L.tileLayer(esri + "World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
-    maxZoom: 19, maxNativeZoom: 16, className: "basemap",
+    detectRetina: true, maxZoom: L.Browser.retina ? 20 : 19, maxNativeZoom: L.Browser.retina ? 15 : 16, className: "basemap",
     attribution: '&copy; Esri, HERE, Garmin · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · City &amp; County of SD · SANDAG',
   }).addTo(map);
   map.createPane("labels").style.zIndex = 430;
@@ -236,23 +248,25 @@ function renderLegend() {
     <div><i style="background:#f2b705;height:8px;opacity:.7"></i>Highlighted by you</div>`;
 }
 // Colored glow under every bike trail, in Rides view
-const glowWeight = () => { const z = map.getZoom(); return z >= 15 ? 15 : z >= 13 ? 11 : z >= 11 ? 7 : 5; };
+// A solid, light outline just wider than the line: see-through or wide glows smear together at city zoom
+const glowWeight = () => { const z = map.getZoom(); return z >= 15 ? 12 : z >= 14 ? 9 : z >= 13 ? 7.5 : z >= 12 ? 5.5 : z >= 11 ? 4.5 : 3.2; };
 function renderGlow() {
   glowLayer.clearLayers();
   for (const t of state.trails) {
     if (!glows(t) || !state.terrain[t.terrain] || (state.busyOnly && !dayEvents(t.events).length)) continue;
-    L.polyline(t.f.geometry.coordinates.map((l) => l.map(([x, y]) => [y, x])), { color: RIDE[t.ride].color, weight: glowWeight(), opacity: 0.42, lineCap: "round", lineJoin: "round",
+    L.polyline(t.f.geometry.coordinates.map((l) => l.map(([x, y]) => [y, x])), { color: RIDE[t.ride].glow, weight: glowWeight(), opacity: 1, lineCap: "round", lineJoin: "round",
       renderer: glowRenderer, pane: "bikeglow", interactive: false }).addTo(glowLayer);
   }
 }
 const weightFor = (t) => {
   const z = map.getZoom();
   const base = z >= 15 ? 3.4 : z >= 13 ? 2.6 : z >= 11 ? 1.8 : 1.2;
+  if (state.mode === "bike") return glows(t) ? base + 0.3 : 1; // thin and even, so trails stay sharp side by side
   return t.events.length ? base + 1.2 : base;
 };
 // In Rides view a bike trail's line takes its glow color: a blue line on a red glow would read as purple
 const lineColor = (t) => (glows(t) ? RIDE[t.ride].color : TERRAIN[t.terrain].color);
-const trailStyle = (t) => ({ color: lineColor(t), weight: weightFor(t), opacity: state.mode === "bike" && !glows(t) ? 0.22 : state.selected.size && !state.selected.has(t.id) ? 0.55 : 0.92, lineCap: "round", lineJoin: "round" });
+const trailStyle = (t) => ({ color: lineColor(t), weight: weightFor(t), opacity: state.mode === "bike" && !glows(t) ? 0.35 : state.selected.size && !state.selected.has(t.id) ? 0.55 : 0.92, lineCap: "round", lineJoin: "round" });
 
 function renderTrails() {
   for (const l of Object.values(trailLayers)) map.removeLayer(l);
