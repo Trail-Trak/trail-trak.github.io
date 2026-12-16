@@ -71,12 +71,28 @@ async function ocr(id, url) {
 }
 
 // ---------- Instagram (official Graph API, Business Discovery) ----------
+// Meta limits how much an app may ask per hour. Its answers carry a usage meter (percent of the limit);
+// stop a little early, and let the next refresh start with the clubs that were left out.
+let igStopped = "", igUsage = 0;
+const USAGE_STOP = 90;
+function noteUsage(res) {
+  const nums = [];
+  const pick = (o) => { for (const k of ["call_count", "total_time", "total_cputime"]) if (typeof o?.[k] === "number") nums.push(o[k]); };
+  try { pick(JSON.parse(res.headers.get("x-app-usage") || "{}")); } catch { /* no meter */ }
+  try { Object.values(JSON.parse(res.headers.get("x-business-use-case-usage") || "{}")).flat().forEach(pick); } catch { /* no meter */ }
+  igUsage = Math.max(igUsage, ...nums);
+  if (!igStopped && igUsage >= USAGE_STOP) igStopped = `usage at ${igUsage}% of the hourly limit`;
+}
 async function instagramPosts(handle) {
-  const fields = `business_discovery.username(${handle}){username,media.limit(15){id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,children{id,media_type,media_url,thumbnail_url}}}`;
+  const fields = `business_discovery.username(${handle}){username,media.limit(10){id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,children{id,media_type,media_url,thumbnail_url}}}`;
   const url = `${GRAPH_BASE}/${GRAPH}/${IG_USER}?fields=${encodeURIComponent(fields)}&access_token=${IG_TOKEN}`;
   const res = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+  noteUsage(res);
   const body = await res.json();
-  if (body.error) throw new Error(body.error.message);
+  if (body.error) {
+    if ([4, 17, 32, 613].includes(body.error.code) || /request limit/i.test(body.error.message)) igStopped = "hourly limit reached";
+    throw new Error(body.error.message);
+  }
   return (body.business_discovery?.media?.data || []).filter((m) => fresh(m.timestamp));
 }
 
@@ -127,6 +143,34 @@ function usualEvents(club) {
 // ---------- main ----------
 const events = [];
 const status = [];
+
+// Ask Instagram first, starting with the clubs read longest ago (new clubs before everyone)
+const previous = readJSON("data/schedule.json", { clubs: [], events: [] });
+const before = new Map(previous.clubs.map((c) => [c.id, c]));
+// Older schedule files have no igRead time: a club that was read then counts as read when checked
+const lastRead = (id) => { const b = before.get(id); return b?.igRead || (b?.instagram?.startsWith("@") ? b.checked : "") || ""; };
+const RETRY_BAD_DAYS = 7;
+const ig = new Map(); // club id -> { handle, posts } or { errors } or { later: true }
+if (IG_TOKEN && IG_USER) {
+  const queue = clubs.filter((c) => c.instagram && (!ONLY || c.id === ONLY)).sort((a, b) => lastRead(a.id).localeCompare(lastRead(b.id)));
+  for (const club of queue) {
+    const bad = before.get(club.id)?.igBad;
+    const handles = [club.instagram, ...(club.alsoInstagram || [])];
+    if (bad?.handles === handles.join() && now - new Date(bad.at) < RETRY_BAD_DAYS * 864e5) { ig.set(club.id, { errors: bad.errors, bad }); continue; }
+    if (igStopped) { ig.set(club.id, { later: true }); continue; }
+    const errors = [];
+    let got = null;
+    for (const handle of handles) {
+      try { got = { handle, posts: await instagramPosts(handle), errors }; break; } // main handle worked
+      catch (e) { if (igStopped) break; errors.push(`@${handle}: ${e.message}`); }
+    }
+    const invalid = !got && errors.length === handles.length && errors.every((e) => /invalid user id/i.test(e));
+    ig.set(club.id, got || (errors.length && !igStopped ? { errors, bad: invalid ? { at: now.toISOString(), handles: handles.join(), errors } : null } : { later: true }));
+  }
+  const n = (f) => [...ig.values()].filter(f).length;
+  console.log(`Instagram: ${n((x) => x.posts)} clubs read, ${n((x) => x.errors && !x.posts)} with errors, ${n((x) => x.later)} left for next time. Usage meter: ${igUsage}%${igStopped ? ` (stopped: ${igStopped})` : ""}`);
+}
+
 for (const club of clubs) {
   if (ONLY && club.id !== ONLY) continue;
   console.log(`\n${club.name}`);
@@ -142,25 +186,29 @@ for (const club of clubs) {
     return evs.length;
   };
 
-  if (club.instagram && IG_TOKEN && IG_USER) {
-    for (const handle of [club.instagram, ...(club.alsoInstagram || [])]) {
-      try {
-        const posts = await instagramPosts(handle);
-        st.instagram = `@${handle}`;
-        st.posts += posts.length;
-        for (const m of posts) {
-          const { caption, ocr: ocrText } = await postText(m);
-          const n = read(`${caption}\n${ocrText}`, m.timestamp,
-            { type: "instagram", url: m.permalink, postedAt: m.timestamp, label: `Instagram post by @${handle}`, ocr: !!ocrText }, { needTime: true });
-          console.log(`  post ${m.timestamp.slice(0, 10)}: ${n} run(s)${ocrText ? " (incl. image text)" : ""}`);
-        }
-        break; // main handle worked
-      } catch (e) {
-        st.errors.push(`@${handle}: ${e.message}`);
-        st.instagram = "error";
-        console.warn(`  Instagram @${handle}: ${e.message}`);
-      }
+  const keepOld = []; // runs from an earlier read, when Instagram couldn't be asked this time
+  const answer = ig.get(club.id);
+  if (lastRead(club.id)) st.igRead = lastRead(club.id);
+  if (answer?.posts) {
+    st.instagram = `@${answer.handle}`;
+    st.igRead = now.toISOString();
+    st.posts = answer.posts.length;
+    st.errors.push(...answer.errors);
+    for (const m of answer.posts) {
+      const { caption, ocr: ocrText } = await postText(m);
+      const n = read(`${caption}\n${ocrText}`, m.timestamp,
+        { type: "instagram", url: m.permalink, postedAt: m.timestamp, label: `Instagram post by @${answer.handle}`, ocr: !!ocrText }, { needTime: true });
+      console.log(`  post ${m.timestamp.slice(0, 10)}: ${n} run(s)${ocrText ? " (incl. image text)" : ""}`);
     }
+  } else if (answer?.later) {
+    st.instagram = "later";
+    keepOld.push(...previous.events.filter((e) => e.clubId === club.id && e.source?.type === "instagram" && window.includes(e.date)));
+    console.log(`  Instagram: left for the next refresh${keepOld.length ? `, keeping ${keepOld.length} run(s) from the last read` : ""}`);
+  } else if (answer) {
+    st.instagram = "error";
+    st.errors.push(...answer.errors);
+    if (answer.bad) st.igBad = answer.bad;
+    console.warn(`  Instagram ${answer.errors.join("; ")}`);
   } else if (club.instagram) {
     st.instagram = "no token";
   }
@@ -179,6 +227,8 @@ for (const club of clubs) {
   for (const p of manual.filter((p) => p.club === club.id && fresh(p.postedAt || now))) {
     read(p.text, p.postedAt || now, { type: "manual", url: p.url || null, postedAt: p.postedAt, label: "Post added by hand" });
   }
+
+  for (const { id, clubId, ...e } of keepOld) found.push(e);
 
   // Fresh info wins for any date it covers; usual schedule fills the other days.
   const usual = usualEvents(club);

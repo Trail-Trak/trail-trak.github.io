@@ -573,7 +573,7 @@ function renderClubsTab() {
       const s = st.get(c.id);
       const n = state.events.filter((e) => e.clubId === c.id && !e.cancelled).length;
       const igState = !s ? "" : s.instagram.startsWith("@") ? `<span class="ok">✓ Instagram read (${s.posts} recent post${s.posts === 1 ? "" : "s"})</span>`
-        : s.instagram === "skipped" ? "" : s.instagram === "error" ? `<span class="warn">Instagram error</span>` : s.instagram === "no token" ? "Instagram: waiting for token" : "";
+        : s.instagram === "skipped" ? "" : s.instagram === "later" ? "Instagram: first in line at the next refresh" : s.instagram === "error" ? `<span class="warn">Instagram error</span>` : s.instagram === "no token" ? "Instagram: waiting for token" : "";
       const fav = state.favs.has(c.id);
       return `<article class="club-card${fav ? " fav" : ""}"><div class="av" style="background:${c.color}">${esc(initials(c.name))}</div>
         <div><h4 style="display:flex;gap:6px;align-items:start"><span style="flex:1">${esc(c.name)}</span>

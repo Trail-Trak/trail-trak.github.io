@@ -138,6 +138,12 @@ complete business verification.
 Until then the app still works from club websites, added posts and usual
 schedules. The Clubs tab says Instagram is off.
 
+Meta limits how much an app can ask per hour. The refresh watches Meta's usage
+meter and stops before the limit. Clubs it didn't reach keep the runs from
+their last read and go first next time, and handles Meta rejects are retried
+once a week. Running the refresh by hand several times in an hour can use up
+the limit.
+
 ## Data files
 
 | File | What it is | Edit it? |
