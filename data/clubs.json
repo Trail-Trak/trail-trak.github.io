@@ -1,5 +1,5 @@
 {
- "_about": "Every run club TrailTrak tracks. 'usual' runs come from public run-club guides (see sources) and are shown as 'usual schedule' until a fresh Instagram post or website update confirms them. 'place' must match a name in places.json (or leave it out when the club rotates). time is 24h 'HH:MM', or null with 'when' (morning/evening/sunset) when the guides don't give one. Edit freely. 'tags' are run types (trail, workout, women, lgbtq, beer, coffee, dogs, walkers, long, social); a usual run can add its own tags.",
+ "_about": "Every run club TrailTrak tracks. 'usual' runs come from public run-club guides (see sources) and are shown as 'usual schedule' until a fresh Instagram post or website update confirms them. 'place' must match a name in places.json (or leave it out when the club rotates). time is 24h 'HH:MM', or null with 'when' (morning/evening/sunset) when the guides don't give one. Edit freely. 'tags' are run types (trail, workout, women, lgbtq, beer, coffee, dogs, walkers, long, social); a usual run can add its own tags. Bike groups have kind 'bike' and 'bikes': which bikes their rides suit ('road', 'mtb', or both for gravel and mixed rides). Groups that ride only some weeks have no 'usual' rides, so only their posts put rides on the map. 'readSite': false links to a club's website without reading rides from it (shop hours, old events and rides outside the county would turn into rides).",
  "sources": {
   "SP": {
    "label": "Sweatpals: The Complete San Diego Running Scene (Sep 2025)",
@@ -28,6 +28,22 @@
   "SITE": {
    "label": "The club's own website",
    "url": ""
+  },
+  "BIF": {
+   "label": "Biking Is Fun: San Diego bike events and weekly rides (2026)",
+   "url": "https://bikingis.fun/"
+  },
+  "SMORG": {
+   "label": "Smorgcycle: Group Rides in San Diego",
+   "url": "https://smorgcycle.blogspot.com/p/group-rides-in-san-diego.html"
+  },
+  "RCA": {
+   "label": "Run Cycling Apparel: 10 San Diego Cycling Clubs (Apr 2026)",
+   "url": "https://runcyclingapparel.com/10-best-san-diego-cycling-clubs-for-road-gravel-mtb-and-casual-riders"
+  },
+  "GRCC": {
+   "label": "grouprides.cc: Canyon Carlsbad rides (2026)",
+   "url": "https://www.grouprides.cc/"
   }
  },
  "clubs": [
@@ -1310,6 +1326,838 @@
    "tags": [
     "social"
    ]
+  },
+  {
+   "id": "sd-bicycle-club",
+   "name": "San Diego Bicycle Club",
+   "kind": "bike",
+   "bikes": [
+    "road"
+   ],
+   "instagram": "sandiegobicycleclub",
+   "area": "La Jolla",
+   "src": [
+    "SITE",
+    "BIF"
+   ],
+   "usual": [
+    {
+     "days": [
+      "Sat"
+     ],
+     "time": "08:30",
+     "place": "UC Cyclery, La Jolla",
+     "distance": "24–47 mi"
+    }
+   ],
+   "tags": [],
+   "website": "https://sdbc.squarespace.com/saturday",
+   "readSite": false,
+   "note": "Seven groups by speed. Orientation for new riders at 8:15."
+  },
+  {
+   "id": "sdmba",
+   "name": "San Diego Mountain Biking Association",
+   "kind": "bike",
+   "bikes": [
+    "mtb"
+   ],
+   "instagram": "sdmba",
+   "area": "Countywide",
+   "src": [
+    "BIF",
+    "SMORG"
+   ],
+   "usual": [
+    {
+     "days": [
+      "Tue"
+     ],
+     "time": "17:30",
+     "place": "Morley Field",
+     "distance": "5–8 mi",
+     "tags": [
+      "nodrop",
+      "social"
+     ]
+    }
+   ],
+   "tags": [],
+   "website": "https://www.sdmba.com/"
+  },
+  {
+   "id": "sd-biking",
+   "name": "San Diego Biking",
+   "kind": "bike",
+   "bikes": [
+    "road"
+   ],
+   "instagram": "sdbiking",
+   "area": "Downtown / Mission Bay",
+   "src": [
+    "BIF"
+   ],
+   "usual": [
+    {
+     "days": [
+      "Wed"
+     ],
+     "time": "18:00",
+     "place": "Embarcadero Marina Park"
+    },
+    {
+     "days": [
+      "Thu"
+     ],
+     "time": "18:00",
+     "place": "Slater's 50/50, Liberty Station"
+    },
+    {
+     "days": [
+      "Sun"
+     ],
+     "time": "11:00",
+     "place": "3000 Mission Bay Dr",
+     "distance": "17 mi"
+    }
+   ],
+   "tags": [
+    "social"
+   ],
+   "note": "Times are when people meet; rides roll up to an hour later."
+  },
+  {
+   "id": "ob-rides",
+   "name": "OB Rides",
+   "kind": "bike",
+   "bikes": [
+    "road"
+   ],
+   "instagram": "ob_rides_",
+   "area": "Ocean Beach",
+   "src": [
+    "BIF"
+   ],
+   "usual": [
+    {
+     "days": [
+      "Wed"
+     ],
+     "time": "18:00",
+     "place": "Robb Field",
+     "distance": "15–20 mi"
+    }
+   ],
+   "tags": [
+    "nodrop",
+    "social"
+   ]
+  },
+  {
+   "id": "pretzel-gate",
+   "name": "Pretzel Gate",
+   "kind": "bike",
+   "bikes": [
+    "road"
+   ],
+   "instagram": "pretzelgate",
+   "area": "North Park / Point Loma",
+   "src": [
+    "BIF"
+   ],
+   "usual": [
+    {
+     "days": [
+      "Wed"
+     ],
+     "time": "18:00",
+     "place": "Original 40 Brewing",
+     "distance": "23–26 mi"
+    }
+   ],
+   "tags": [
+    "beer"
+   ]
+  },
+  {
+   "id": "no-hands-wednesday",
+   "name": "No Hands Wednesday",
+   "kind": "bike",
+   "bikes": [
+    "road"
+   ],
+   "instagram": "nohandswednesday",
+   "area": "Normal Heights",
+   "src": [
+    "BIF"
+   ],
+   "usual": [
+    {
+     "days": [
+      "Wed"
+     ],
+     "time": "20:00",
+     "place": "3426 Adams Ave",
+     "distance": "20 mi"
+    }
+   ],
+   "tags": [
+    "social"
+   ]
+  },
+  {
+   "id": "cranky-thursday",
+   "name": "Cranky Thursday",
+   "kind": "bike",
+   "bikes": [
+    "road"
+   ],
+   "instagram": "crankythursday",
+   "area": "North Park",
+   "src": [
+    "BIF"
+   ],
+   "usual": [
+    {
+     "days": [
+      "Thu"
+     ],
+     "time": "17:45",
+     "place": "Seek Beer Co.",
+     "distance": "22 mi"
+    }
+   ],
+   "tags": [
+    "beer"
+   ]
+  },
+  {
+   "id": "team-best",
+   "name": "Team Best",
+   "kind": "bike",
+   "bikes": [
+    "road"
+   ],
+   "instagram": "teambest.cc",
+   "area": "Cardiff",
+   "src": [
+    "BIF"
+   ],
+   "usual": [
+    {
+     "days": [
+      "Thu"
+     ],
+     "time": "17:15",
+     "place": "Best Pizza and Brew, Cardiff",
+     "distance": "27 mi"
+    },
+    {
+     "days": [
+      "Sat"
+     ],
+     "time": "09:00",
+     "place": "Best Pizza and Brew, Cardiff",
+     "distance": "40–50 mi",
+     "tags": [
+      "beer"
+     ]
+    }
+   ],
+   "tags": []
+  },
+  {
+   "id": "rouleur-rollers",
+   "name": "Rouleur Rollers",
+   "kind": "bike",
+   "bikes": [
+    "road",
+    "mtb"
+   ],
+   "instagram": "rouleurrollers",
+   "area": "Carlsbad",
+   "src": [
+    "BIF"
+   ],
+   "usual": [
+    {
+     "days": [
+      "Thu"
+     ],
+     "time": "17:30",
+     "place": "Rouleur Brewing Carlsbad",
+     "distance": "15–18 mi"
+    }
+   ],
+   "tags": [
+    "gravel",
+    "beer"
+   ]
+  },
+  {
+   "id": "redline-sd",
+   "name": "Redline",
+   "kind": "bike",
+   "bikes": [
+    "road"
+   ],
+   "instagram": "redline_sd",
+   "area": "Countywide",
+   "src": [
+    "BIF"
+   ],
+   "usual": [
+    {
+     "days": [
+      "Sat"
+     ],
+     "time": "08:00",
+     "distance": "50 mi"
+    }
+   ],
+   "tags": [],
+   "note": "Drop ride. Start and route change weekly: check their post."
+  },
+  {
+   "id": "no-panic",
+   "name": "No Panic SD Bike Life",
+   "kind": "bike",
+   "bikes": [
+    "road"
+   ],
+   "instagram": "nopanicsdbikelife",
+   "area": "Oceanside",
+   "src": [
+    "BIF"
+   ],
+   "usual": [
+    {
+     "days": [
+      "Sat"
+     ],
+     "time": "11:00",
+     "place": "Oceanside Pier",
+     "distance": "17 mi"
+    }
+   ],
+   "tags": [
+    "social"
+   ]
+  },
+  {
+   "id": "brew-crew-cc",
+   "name": "Brew Crew Cycling Club",
+   "kind": "bike",
+   "bikes": [
+    "road"
+   ],
+   "instagram": "brewcrew.cc",
+   "area": "Chula Vista",
+   "src": [
+    "BIF"
+   ],
+   "usual": [
+    {
+     "days": [
+      "Sun"
+     ],
+     "time": "09:00",
+     "place": "Dark Horse Coffee Chula Vista",
+     "distance": "20–40 mi"
+    }
+   ],
+   "tags": [
+    "coffee"
+   ],
+   "note": "Coffee from 8:30, rolls at 9 sharp."
+  },
+  {
+   "id": "upright-cyclists",
+   "name": "Upright Cyclists Brigade",
+   "kind": "bike",
+   "bikes": [
+    "road"
+   ],
+   "area": "Downtown",
+   "src": [
+    "BIF"
+   ],
+   "usual": [
+    {
+     "days": [
+      "Mon"
+     ],
+     "time": "16:30",
+     "place": "Ale Tales Taproom",
+     "distance": "10–15 mi"
+    }
+   ],
+   "tags": [
+    "beer",
+    "social"
+   ]
+  },
+  {
+   "id": "shewolves",
+   "name": "SheWolves",
+   "kind": "bike",
+   "bikes": [
+    "road"
+   ],
+   "instagram": "sd_shewolves",
+   "area": "Balboa Park",
+   "src": [
+    "BIF",
+    "RCA"
+   ],
+   "usual": [],
+   "tags": [
+    "women",
+    "lgbtq",
+    "nodrop",
+    "beer"
+   ],
+   "note": "Monthly Thursday night ride from Bea Evenson Fountain: watch their posts for the date."
+  },
+  {
+   "id": "nice-n-easy",
+   "name": "Nice N Easy",
+   "kind": "bike",
+   "bikes": [
+    "road",
+    "mtb"
+   ],
+   "instagram": "niceneasy_sd",
+   "area": "Normal Heights",
+   "src": [
+    "BIF"
+   ],
+   "usual": [],
+   "tags": [
+    "women",
+    "social"
+   ],
+   "note": "Rides some Sundays, often from Adams Avenue Bicycles."
+  },
+  {
+   "id": "awarewolfs",
+   "name": "The Awarewolfs",
+   "kind": "bike",
+   "bikes": [
+    "road"
+   ],
+   "instagram": "theawarewolfs",
+   "area": "Golden Hill",
+   "src": [
+    "BIF"
+   ],
+   "usual": [],
+   "tags": [
+    "social"
+   ],
+   "note": "Full moon rides from Golden Hill Park, usually 7 PM."
+  },
+  {
+   "id": "rolling-buds",
+   "name": "Rolling Buds",
+   "kind": "bike",
+   "bikes": [
+    "road"
+   ],
+   "instagram": "rolling.buds",
+   "area": "North Park",
+   "src": [
+    "BIF"
+   ],
+   "usual": [],
+   "tags": [
+    "social"
+   ],
+   "note": "Occasional Saturday rides from North Park Community Park."
+  },
+  {
+   "id": "sd-randonneurs",
+   "name": "San Diego Randonneurs",
+   "kind": "bike",
+   "bikes": [
+    "road"
+   ],
+   "instagram": "sd_randonneurs",
+   "area": "Countywide",
+   "src": [
+    "BIF"
+   ],
+   "usual": [],
+   "tags": [],
+   "website": "https://sdrandos.org/",
+   "readSite": false,
+   "note": "Long self-supported rides (100K and up) with sign-up."
+  },
+  {
+   "id": "sd-bike-coalition",
+   "name": "San Diego County Bike Coalition",
+   "kind": "bike",
+   "bikes": [
+    "road"
+   ],
+   "instagram": "sdbikecoalition",
+   "area": "Countywide",
+   "src": [
+    "SITE",
+    "BIF"
+   ],
+   "usual": [],
+   "tags": [
+    "nodrop",
+    "social"
+   ],
+   "website": "https://sdbikecoalition.org/calendar",
+   "readSite": false
+  },
+  {
+   "id": "adams-ave-bikes",
+   "name": "Adams Avenue Bicycles",
+   "kind": "bike",
+   "bikes": [
+    "road",
+    "mtb"
+   ],
+   "instagram": "adamsavebikes",
+   "area": "Normal Heights",
+   "src": [
+    "SITE"
+   ],
+   "usual": [],
+   "tags": [
+    "gravel",
+    "nodrop",
+    "social"
+   ],
+   "website": "https://www.aabikes.net/articles/2026-calendar-pg193.htm",
+   "readSite": false,
+   "note": "Monthly Sunday field trips, and dirt rides the last Tuesday of the month from April to September."
+  },
+  {
+   "id": "gravelstoke",
+   "name": "Gravelstoke",
+   "kind": "bike",
+   "bikes": [
+    "road",
+    "mtb"
+   ],
+   "instagram": "gravelstoke",
+   "area": "North County",
+   "src": [
+    "SITE",
+    "RCA"
+   ],
+   "usual": [],
+   "tags": [
+    "gravel"
+   ],
+   "website": "https://www.gravelstoke.com/calendar",
+   "readSite": false
+  },
+  {
+   "id": "swamis",
+   "name": "Swami's Cycling Club",
+   "kind": "bike",
+   "bikes": [
+    "road"
+   ],
+   "instagram": "swamiscycling",
+   "area": "Encinitas",
+   "src": [
+    "SITE"
+   ],
+   "usual": [
+    {
+     "days": [
+      "Sat"
+     ],
+     "time": "08:20",
+     "place": "Cadence Cyclery Encinitas",
+     "distance": "40–60 mi"
+    },
+    {
+     "days": [
+      "Sun"
+     ],
+     "time": "08:00",
+     "distance": "60 mi",
+     "tags": [
+      "coffee"
+     ]
+    }
+   ],
+   "tags": [],
+   "website": "https://swamis.org/events-calendar/"
+  },
+  {
+   "id": "coureur",
+   "name": "Coureur Cycling",
+   "kind": "bike",
+   "bikes": [
+    "road",
+    "mtb"
+   ],
+   "instagram": "coureurcycling",
+   "area": "Encinitas",
+   "src": [
+    "SITE"
+   ],
+   "usual": [
+    {
+     "days": [
+      "Tue"
+     ],
+     "time": "17:00",
+     "place": "Cadence Cyclery Encinitas",
+     "bikes": [
+      "road"
+     ],
+     "tags": [
+      "beer"
+     ]
+    },
+    {
+     "days": [
+      "Wed"
+     ],
+     "time": "09:00",
+     "place": "Ecke YMCA, Encinitas",
+     "bikes": [
+      "road"
+     ],
+     "tags": [
+      "nodrop"
+     ]
+    }
+   ],
+   "tags": [],
+   "website": "https://www.coureur.bike/therides",
+   "readSite": false
+  },
+  {
+   "id": "moment-bicycles",
+   "name": "Moment Bicycles",
+   "kind": "bike",
+   "bikes": [
+    "road"
+   ],
+   "instagram": "momentbicycles",
+   "area": "Old Town",
+   "src": [
+    "SMORG",
+    "RCA"
+   ],
+   "usual": [
+    {
+     "days": [
+      "Tue",
+      "Thu"
+     ],
+     "time": "06:30",
+     "place": "Moment Bicycles Old Town"
+    }
+   ],
+   "tags": [],
+   "note": "Hill ride to Cabrillo. Confirm times with the shop."
+  },
+  {
+   "id": "leucadia-cyclery",
+   "name": "Leucadia Cyclery",
+   "kind": "bike",
+   "bikes": [
+    "road",
+    "mtb"
+   ],
+   "instagram": "leucadiacyclery",
+   "area": "Encinitas",
+   "src": [
+    "SITE"
+   ],
+   "usual": [
+    {
+     "days": [
+      "Sun"
+     ],
+     "time": "08:00",
+     "place": "Leucadia Cyclery",
+     "distance": "15–20 mi",
+     "bikes": [
+      "road"
+     ],
+     "tags": [
+      "social"
+     ]
+    },
+    {
+     "days": [
+      "Wed"
+     ],
+     "time": "18:00",
+     "place": "Cardiff State Beach",
+     "distance": "25–35 mi",
+     "bikes": [
+      "road"
+     ]
+    },
+    {
+     "days": [
+      "Sat"
+     ],
+     "time": "07:00",
+     "distance": "8–15 mi",
+     "bikes": [
+      "mtb"
+     ]
+    },
+    {
+     "days": [
+      "Sat"
+     ],
+     "time": "09:00",
+     "distance": "10–25 mi",
+     "bikes": [
+      "road"
+     ],
+     "tags": [
+      "women"
+     ]
+    }
+   ],
+   "tags": []
+  },
+  {
+   "id": "nccc",
+   "name": "North County Cycle Club",
+   "kind": "bike",
+   "bikes": [
+    "road"
+   ],
+   "area": "San Marcos",
+   "src": [
+    "SITE"
+   ],
+   "usual": [
+    {
+     "days": [
+      "Wed"
+     ],
+     "time": "08:30",
+     "place": "Grand Plaza, San Marcos"
+    },
+    {
+     "days": [
+      "Sat"
+     ],
+     "time": "08:00",
+     "place": "Grand Plaza, San Marcos"
+    }
+   ],
+   "tags": [],
+   "website": "https://northcountycycleclub.org/",
+   "note": "First-timers sign a waiver online."
+  },
+  {
+   "id": "north-coast-velo",
+   "name": "North Coast Velo",
+   "kind": "bike",
+   "bikes": [
+    "road"
+   ],
+   "area": "Oceanside",
+   "src": [
+    "SITE"
+   ],
+   "usual": [
+    {
+     "days": [
+      "Sat"
+     ],
+     "time": "09:00",
+     "place": "Mance Buchanon Park"
+    }
+   ],
+   "tags": [],
+   "website": "https://northcoastvelo.com/",
+   "readSite": false,
+   "note": "9:00 in fall and winter, 8:00 the rest of the year. Waiver required."
+  },
+  {
+   "id": "canyon-carlsbad",
+   "name": "Canyon Carlsbad Showroom Ride",
+   "kind": "bike",
+   "bikes": [
+    "road"
+   ],
+   "area": "Carlsbad",
+   "src": [
+    "GRCC"
+   ],
+   "usual": [
+    {
+     "days": [
+      "Sat"
+     ],
+     "time": "10:00",
+     "place": "Canyon Showroom, Carlsbad"
+    }
+   ],
+   "tags": [
+    "nodrop"
+   ]
+  },
+  {
+   "id": "bike-buddies",
+   "name": "Bike Buddies Cycling Club",
+   "kind": "bike",
+   "bikes": [
+    "road"
+   ],
+   "area": "Rancho San Diego",
+   "src": [
+    "SITE",
+    "SMORG"
+   ],
+   "usual": [
+    {
+     "days": [
+      "Sat"
+     ],
+     "time": "08:00",
+     "place": "Living Room Coffeehouse, Rancho San Diego"
+    }
+   ],
+   "tags": [
+    "social"
+   ],
+   "website": "https://www.bikebuddies.org/"
+  },
+  {
+   "id": "sd-recyclers",
+   "name": "San Diego Recyclers",
+   "kind": "bike",
+   "bikes": [
+    "road"
+   ],
+   "area": "Countywide",
+   "src": [
+    "SITE"
+   ],
+   "usual": [
+    {
+     "days": [
+      "Sun"
+     ],
+     "time": "08:00"
+    }
+   ],
+   "tags": [],
+   "website": "https://www.sdrecyclers.org/",
+   "readSite": false,
+   "note": "A different start each week: see their site."
   }
  ]
 }

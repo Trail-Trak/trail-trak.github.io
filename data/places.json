@@ -892,6 +892,252 @@
    "aliases": [
     "san luis rey"
    ]
+  },
+  {
+   "name": "UC Cyclery, La Jolla",
+   "lat": 32.8674,
+   "lng": -117.2327,
+   "aliases": [
+    "uc cyclery"
+   ]
+  },
+  {
+   "name": "Cadence Cyclery Encinitas",
+   "lat": 33.0525,
+   "lng": -117.296,
+   "aliases": [
+    "cadence cyclery"
+   ]
+  },
+  {
+   "name": "Mance Buchanon Park",
+   "lat": 33.2462,
+   "lng": -117.2993,
+   "aliases": [
+    "mance buchanon park",
+    "buchanon park"
+   ]
+  },
+  {
+   "name": "Rouleur Brewing Carlsbad",
+   "lat": 33.1347,
+   "lng": -117.2701,
+   "aliases": [
+    "rouleur carlsbad",
+    "rouleur brewing",
+    "rouleur"
+   ]
+  },
+  {
+   "name": "Best Pizza and Brew, Cardiff",
+   "lat": 33.0206,
+   "lng": -117.2821,
+   "aliases": [
+    "best pizza and brew",
+    "best pizza & brew",
+    "best pizza"
+   ]
+  },
+  {
+   "name": "Original 40 Brewing",
+   "lat": 32.7483,
+   "lng": -117.1266,
+   "aliases": [
+    "original 40",
+    "og40",
+    "og 40"
+   ]
+  },
+  {
+   "name": "Embarcadero Marina Park",
+   "lat": 32.7039,
+   "lng": -117.1643,
+   "aliases": [
+    "embarcadero marina park",
+    "embarcadero park"
+   ]
+  },
+  {
+   "name": "Slater's 50/50, Liberty Station",
+   "lat": 32.7383,
+   "lng": -117.2124,
+   "aliases": [
+    "slater's 50/50",
+    "slaters 50/50",
+    "slaters"
+   ]
+  },
+  {
+   "name": "3000 Mission Bay Dr",
+   "lat": 32.7974,
+   "lng": -117.2142,
+   "aliases": [
+    "3000 mission bay drive",
+    "3000 mission bay dr",
+    "3000 n mission bay",
+    "3000 e mission bay"
+   ]
+  },
+  {
+   "name": "3426 Adams Ave",
+   "lat": 32.7635,
+   "lng": -117.1198,
+   "aliases": [
+    "3426 adams"
+   ]
+  },
+  {
+   "name": "Dark Horse Coffee Chula Vista",
+   "lat": 32.6411,
+   "lng": -117.0803,
+   "aliases": [
+    "dark horse cv",
+    "dark horse chula vista",
+    "dhcr",
+    "310 3rd ave",
+    "310 third ave"
+   ]
+  },
+  {
+   "name": "Ale Tales Taproom",
+   "lat": 32.7095,
+   "lng": -117.1501,
+   "aliases": [
+    "ale tales"
+   ]
+  },
+  {
+   "name": "Adams Avenue Bicycles",
+   "lat": 32.7631,
+   "lng": -117.1362,
+   "aliases": [
+    "adams avenue bicycles",
+    "adams ave bikes",
+    "adams ave bicycles",
+    "adams avenue bikes"
+   ]
+  },
+  {
+   "name": "Bea Evenson Fountain",
+   "lat": 32.7315,
+   "lng": -117.1468,
+   "aliases": [
+    "bea evenson",
+    "bea evanson",
+    "evenson fountain"
+   ]
+  },
+  {
+   "name": "Golden Hill Park",
+   "lat": 32.7205,
+   "lng": -117.1404,
+   "aliases": [
+    "golden hill park"
+   ]
+  },
+  {
+   "name": "North Park Community Park",
+   "lat": 32.7526,
+   "lng": -117.1345,
+   "aliases": [
+    "north park community park"
+   ]
+  },
+  {
+   "name": "San Diego Velodrome",
+   "lat": 32.7402,
+   "lng": -117.1384,
+   "aliases": [
+    "velodrome"
+   ]
+  },
+  {
+   "name": "Moment Bicycles Old Town",
+   "lat": 32.7445,
+   "lng": -117.1856,
+   "aliases": [
+    "moment bicycles",
+    "1891 san diego ave"
+   ]
+  },
+  {
+   "name": "Leucadia Cyclery",
+   "lat": 33.0747,
+   "lng": -117.3063,
+   "aliases": [
+    "leucadia cyclery"
+   ]
+  },
+  {
+   "name": "Cardiff State Beach",
+   "lat": 33.0148,
+   "lng": -117.2808,
+   "aliases": [
+    "cardiff state beach",
+    "seaside parking"
+   ]
+  },
+  {
+   "name": "Grand Plaza, San Marcos",
+   "lat": 33.1401,
+   "lng": -117.1915,
+   "aliases": [
+    "grand plaza",
+    "boudin"
+   ]
+  },
+  {
+   "name": "Solana Beach Train Station",
+   "lat": 32.9932,
+   "lng": -117.2716,
+   "aliases": [
+    "solana beach train station",
+    "solana beach station"
+   ]
+  },
+  {
+   "name": "Cerro de las Posas Park",
+   "lat": 33.1552,
+   "lng": -117.1799,
+   "aliases": [
+    "cerro de las posas park",
+    "las posas park"
+   ]
+  },
+  {
+   "name": "Canyon Showroom, Carlsbad",
+   "lat": 33.1268,
+   "lng": -117.327,
+   "aliases": [
+    "canyon showroom",
+    "5600 avenida encinas"
+   ]
+  },
+  {
+   "name": "Ecke YMCA, Encinitas",
+   "lat": 33.0526,
+   "lng": -117.2868,
+   "approx": true,
+   "aliases": [
+    "ecke ymca",
+    "encinitas ymca"
+   ]
+  },
+  {
+   "name": "Bikeway Village, Imperial Beach",
+   "lat": 32.5872,
+   "lng": -117.1059,
+   "aliases": [
+    "bikeway village"
+   ]
+  },
+  {
+   "name": "Living Room Coffeehouse, Rancho San Diego",
+   "lat": 32.7455,
+   "lng": -116.9306,
+   "aliases": [
+    "2512 jamacha"
+   ]
   }
  ]
 }

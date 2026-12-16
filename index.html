@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>TrailTrak — San Diego run clubs, mapped</title>
-  <meta name="description" content="Every trail and running route in San Diego, color-coded off-road vs on-road, with the run clubs meeting on each one this week." />
+  <title>TrailTrak — San Diego run clubs and bike groups, mapped</title>
+  <meta name="description" content="Every trail, running route and bike path in San Diego, color-coded off-road vs on-road, with the run clubs and bike groups meeting on each one this week." />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%236a4c93'/%3E%3Ccircle cx='28' cy='12' r='5' fill='%23f2b705'/%3E%3Cpath d='M3 33l11-15 7 9 5-6 11 12z' fill='%23f6f1e7'/%3E%3Cpath d='M9 36c6-5 14-3 18-9' stroke='%23f25c05' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <header class="top">
@@ -22,7 +22,7 @@
         <path d="M3 33l11-15 7 9 5-6 11 12z" fill="#f6f1e7" />
         <path d="M9 36c6-5 14-3 18-9" stroke="#f25c05" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="1 5" />
       </svg>
-      <div><b>Trail<span>Trak</span></b><small>San Diego run clubs, mapped</small></div>
+      <div><b>Trail<span>Trak</span></b><small>San Diego run clubs and bike groups, mapped</small></div>
     </a>
     <div class="refresh" id="refresh" title="Club schedules refresh every day at 12:00 AM and 12:00 PM Pacific">
       <span class="dot"></span><span id="refreshText">Loading…</span>
@@ -38,6 +38,14 @@
           <label class="sr-only" for="q">Search trails, clubs and places</label>
           <input id="q" type="search" placeholder="Search trails, clubs, places…" autocomplete="off" />
           <div class="suggest" id="suggest" role="listbox"></div>
+        </div>
+        <div class="modes">
+          <div class="seg" id="mode" role="group" aria-label="Show runs or rides">
+            <button data-mode="all" aria-pressed="true">Both</button><button data-mode="run" aria-pressed="false">🏃 Runs</button><button data-mode="bike" aria-pressed="false">🚲 Rides</button>
+          </div>
+          <div class="seg sub" id="submode" role="group" aria-label="Kind of ride" hidden>
+            <button data-bike="all" aria-pressed="true">All</button><button data-bike="mtb" aria-pressed="false"><i style="background:#22a04a"></i>Mountain</button><button data-bike="road" aria-pressed="false"><i style="background:#e5263b"></i>Road</button>
+          </div>
         </div>
         <div class="chips">
           <button class="chip" id="fOff" aria-pressed="true"><span class="sw" style="background:var(--offroad)"></span>Off-road <span class="n" id="nOff"></span></button>
@@ -66,6 +74,6 @@
   </main>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-  <script type="module" src="app.js?v=6"></script>
+  <script type="module" src="app.js?v=7"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-// TrailTrak refresh: builds data/schedule.json — every club run in the next 7 days.
+// TrailTrak refresh: builds data/schedule.json — every club run and bike ride in the next 7 days.
 //
 //   npm run refresh            (GitHub Actions runs this at 12:00 AM and 12:00 PM Pacific)
 //
@@ -118,8 +118,8 @@ function usualEvents(club) {
   const out = [];
   for (const u of club.usual || []) for (const date of window) {
     if (!u.days.includes(DOW[dowOf(date)])) continue;
-    out.push({ date, time: u.time, when: u.when || null, place: placeOf(u.place), trailIds: [], distance: u.distance || null, tags: u.tags || [],
-      cancelled: false, confidence: "usual", source: { type: "usual", label: "Usual schedule from run club guides" } });
+    out.push({ date, time: u.time, when: u.when || null, place: placeOf(u.place), trailIds: [], distance: u.distance || null, tags: u.tags || [], ...(u.bikes ? { bikes: u.bikes } : {}),
+      cancelled: false, confidence: "usual", source: { type: "usual", label: club.kind === "bike" ? "Usual schedule from bike group guides" : "Usual schedule from run club guides" } });
   }
   return out;
 }
@@ -134,8 +134,10 @@ for (const club of clubs) {
   const homePlace = (club.usual || []).map((u) => placeOf(u.place)).find((p) => p?.lat);
   const home = homePlace ? [homePlace.lat, homePlace.lng] : null;
   const found = [];
+  const kind = club.kind || "run";
+  const usualTimes = (club.usual || []).flatMap((u) => (u.time ? u.days.map((d) => ({ dow: DOW.indexOf(d), time: u.time })) : []));
   const read = (text, postedAt, source, { strict = false, needTime = false } = {}) => {
-    const evs = parsePost({ text, postedAt, today, matchers, home, strict, needTime });
+    const evs = parsePost({ text, postedAt, today, matchers, home, strict, needTime, kind, usualTimes });
     for (const e of evs) found.push({ ...e, source });
     return evs.length;
   };
@@ -163,7 +165,7 @@ for (const club of clubs) {
     st.instagram = "no token";
   }
 
-  if (club.website) {
+  if (club.website && club.readSite !== false) {
     try {
       const n = read(await websiteText(club.website), now, { type: "website", url: club.website, label: "Club website" }, { strict: true });
       st.website = "ok";
@@ -194,7 +196,9 @@ for (const club of clubs) {
   st.found = found.length;
   for (const e of merged) {
     const tags = [...new Set([...(club.tags || []), ...(e.tags || [])])];
-    events.push({ ...e, tags, clubId: club.id, id: `${club.id}-${e.date}-${e.time || e.when || "x"}-${events.length}` });
+    // Which bikes: what the post says, else that weekday's usual ride, else what the group rides
+    const bikes = kind === "bike" ? { bikes: e.bikes || usual.find((u) => u.date === e.date && (!e.time || u.time === e.time))?.bikes || club.bikes } : {};
+    events.push({ ...e, ...bikes, tags, clubId: club.id, id: `${club.id}-${e.date}-${e.time || e.when || "x"}-${events.length}` });
   }
   status.push(st);
 }
@@ -219,5 +223,5 @@ if (!ONLY) {
   writeFileSync("data/ocr-cache.json", JSON.stringify(ocrCache));
 }
 const freshCount = events.filter((e) => e.source.type !== "usual").length;
-console.log(`\n${events.length} runs in the next 7 days (${freshCount} from posts or websites, ${events.length - freshCount} from usual schedules).`);
+console.log(`\n${events.length} runs and rides in the next 7 days (${freshCount} from posts or websites, ${events.length - freshCount} from usual schedules).`);
 if (!IG_TOKEN || !IG_USER) console.log("Instagram reading is off: set IG_ACCESS_TOKEN and IG_USER_ID to turn it on (see README).");

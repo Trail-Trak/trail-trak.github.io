@@ -2,28 +2,36 @@
 
 Live site: https://trail-trak.github.io/ · Repo: https://github.com/Trail-Trak/trail-trak.github.io
 
-San Diego's run clubs on one map. TrailTrak shows every named trail, path and
+San Diego's run clubs and bike groups on one map. TrailTrak shows every named trail, path and
 running route in San Diego County, colored by terrain:
 
 - **Off-road** (canyon brown): dirt, gravel, sand, singletrack, fire roads
 - **On-road** (sky blue): paved paths, bikeways, boardwalks, promenades
 
-Tap trails to highlight them. The **Trails** tab then lists which run clubs meet
-on or near them this week, and when. **This week** lists every club run by day,
+The **Both / Runs / Rides** switch picks what the map and lists show. Under
+**Rides**, a second switch picks **All / Mountain / Road**, and trails that allow
+bikes get a colored glow: **green** for mountain bikes, **red** for road bikes,
+**purple** for trails that suit both. The choice is remembered on the device.
+
+Tap trails to highlight them. The **Trails** tab then lists which clubs meet
+on or near them this week, and when. **This week** lists every run and ride by day,
 **Clubs** shows each club and how its last refresh went, and **Add a post** reads
 a pasted caption or a screenshot (with OCR) and puts the runs on your map.
 
 Each run shows its distance and run-type tags: 🌵 trail, ⏱️ workout, 💜 women,
 🏳️‍🌈 LGBTQ+, 🍺 beer after, ☕ coffee after, 🐕 dogs welcome, 🚶 walkers welcome,
-🛣️ long run and 🎉 social. Tags come from each club's profile in
+🛣️ long run and 🎉 social. Rides can also be 🪨 gravel and 🤝 no-drop. Tags come from each club's profile in
 `clubs.json` and from words in their posts.
 
 On the map you can:
 - star clubs (☆ on the Clubs tab) and turn on **★ My clubs** to see only
   those clubs; favorites are saved on the device, with no account needed;
 - pick **☀️ AM / 🌙 PM** next to the day picker;
-- open **Filters** to filter by distance (up to 5K, 3–6 mi, 6+ mi) and run
-  type.
+- open **Filters** to filter by distance (up to 5K, 3–6 mi, 6+ mi for
+  runs; up to 15, 15–30 and 30+ mi for rides) and type.
+
+The search box finds clubs by what they do, too: try "mountain bike", "gravel",
+"women bike" or "run club beer".
 
 The map pins, day counts, Trails tab and This week list all use the same
 filters.
@@ -134,22 +142,25 @@ schedules. The Clubs tab says Instagram is off.
 
 | File | What it is | Edit it? |
 | --- | --- | --- |
-| `data/clubs.json` | Clubs, Instagram handles, websites, usual weekly runs | Yes |
+| `data/clubs.json` | Run clubs and bike groups (`kind: "bike"`, `bikes: ["road", "mtb"]`), Instagram handles, websites, usual weekly schedule | Yes |
 | `data/places.json` | Meeting spots the reader recognizes (names, aliases, coordinates) | Yes |
 | `data/manual-posts.json` | Posts pasted by hand (the app's "Copy" button makes the entry) | Yes |
-| `data/trails.geojson` | Trails (OSM + City + County) with terrain | Rebuild with `npm run trails` |
-| `data/schedule.json` | This week's runs | Written by the refresh |
+| `data/trails.geojson` | Trails (OSM + City + County + SANDAG) with terrain and bike access | Rebuild with `npm run trails` |
+| `data/schedule.json` | This week's runs and rides | Written by the refresh |
 | `data/ocr-cache.json` | Text already read from images, so they aren't OCR'd twice | Written by the refresh |
 
 Usual schedules come from club websites and public run-club lists (San Diego
 Running Co, SD Ultra Running Friends, Sweatpals, In Motion Events,
-LocallyWell). Instagram handles were checked against the links those pages use. The guides disagree on some times and
+LocallyWell) and, for bike groups, the groups' own sites, Biking Is Fun,
+Smorgcycle and grouprides.cc. Groups that ride only some weeks have no usual
+schedule, so only their posts put rides on the map. `"readSite": false` links to
+a website without reading rides from it. Instagram handles were checked against the links those pages use. The guides disagree on some times and
 places; `note` in `clubs.json` flags those. Coordinates marked `approx` in
 `places.json` are estimates. Check them on the map and fix any that are off.
 
 ## Trails and terrain
 
-`npm run trails` builds `data/trails.geojson` from three sources:
+`npm run trails` builds `data/trails.geojson` from four sources:
 
 1. **OpenStreetMap**: every *named* path, track, bridleway, footway and
    cycleway in San Diego County, plus the unnamed paths inside run-club
@@ -160,6 +171,8 @@ places; `note` in `clubs.json` flags those. Coordinates marked `approx` in
    and more.
 3. **County of San Diego Parks & Recreation trails** (hosted by SANDAG):
    county preserves and parks, with a surface field.
+4. **SANDAG Bikeways**, Class 1 only: paved bike paths separate from traffic.
+   Class 2 and 3 are lanes and routes on streets, so they aren't included.
 
 Where an official trail repeats one already in OSM, it's added only once.
 Walkways inside paid attractions (the Zoo, Safari Park, SeaWorld, LEGOLAND)
@@ -172,11 +185,21 @@ are left out.
   Natural and Trail count as off-road.
 - **City park trails** count as off-road.
 
+**Bikes** (`bikes` is yes, no or unknown; `ride` is mtb, road or both):
+- **OSM** uses the `bicycle` tag; cycleways and trails with an `mtb:scale` allow
+  bikes. Where OSM doesn't say, the City, County or SANDAG record for the same
+  path fills it in.
+- **City**: Hike-Bike and Multi-Use allow bikes; Hike Only and Hike-Equestrian
+  don't. **County** has its own yes/no field.
+- Bike-legal dirt is mountain, paved is road. Hard-packed dirt, and trails with
+  both paved and dirt stretches, are both.
+- Trails with no record say "Bikes: not listed, check signs".
+
 The public Overpass server is often busy, so downloaded OSM tiles are cached
 in `data/.trail-tiles/`. A run that stops partway picks up where it left off.
 
 Trail data © OpenStreetMap contributors (ODbL), City of San Diego, County of
-San Diego. Base map © Esri, HERE, Garmin, OpenStreetMap contributors.
+San Diego, SANDAG. Base map © Esri, HERE, Garmin, OpenStreetMap contributors.
 
 ## Hosting
 

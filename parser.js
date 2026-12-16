@@ -1,5 +1,5 @@
 // TrailTrak post reader.
-// Turns the text of a run club post (an Instagram caption, a club web page, or
+// Turns the text of a run club or bike group post (an Instagram caption, a club web page, or
 // the words OCR pulled off a flyer image) into dated runs:
 //   { date: "2026-11-18", time: "18:00", place: {...}, trailIds: [...], cancelled, confidence }
 // Shared by the twice-daily refresh (Node) and the "Add a post" tab (browser).
@@ -30,33 +30,49 @@ const DAY_WORDS = {
 const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12 };
 const DAY_RE = new RegExp(`(?<![a-z])(${Object.keys(DAY_WORDS).sort((a, b) => b.length - a.length).join("|")})(s)?(?![a-z])\\.?`, "gi");
 const MDY_RE = /(?<![\d/])(1[0-2]|0?[1-9])\/([12]\d|3[01]|0?[1-9])(?:\/(\d{2,4}))?(?![\d/])/g;
-const MONTH_RE = new RegExp(`(?<![a-z])(${Object.keys(MONTHS).join("|")})[a-z]*\\.?\\s+([12]\\d|3[01]|0?[1-9])(?:st|nd|rd|th)?(?![\\d:])(?:,?\\s+(20\\d\\d))?`, "gi");
+const MONTH_RE = new RegExp(`(?<![a-z])(${Object.keys(MONTHS).join("|")})[a-z]*\\.?\\s+([12]\\d|3[01]|0?[1-9])(?:st|nd|rd|th)?(?!\\d|:\\d)(?:,?\\s+(20\\d\\d))?`, "gi");
 // "31 Oct 2026", "9 November"
 const DMY_RE = new RegExp(`(?<![\\d])([12]\\d|3[01]|0?[1-9])(?:st|nd|rd|th)?\\s+(${Object.keys(MONTHS).join("|")})[a-z]*\\.?(?:,?\\s+(20\\d\\d))?(?![a-z])`, "gi");
 const REL_RE = /(?<![a-z])(today|tonight|this morning|this evening|tomorrow(?: morning| night| evening)?)(?![a-z])/gi;
 const RANGE_RE = /(?<![\d:])(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*(?:-|–|—|to)\s*(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*([ap])\.?\s?m\.?(?![a-z])/gi;
-const TIME_RE = /(?<![\d:/])(1[0-2]|0?[1-9])(?::([0-5]\d))?(?:\s*([ap])\.?\s?m\.?|([ap]))(?![a-z])/gi;
+const TIME_RE = /(?<![\d:/])(1[0-2]|0?[1-9])(?::([0-5]\d))?(?::?\s*([ap])\.?\s?m\.?|([ap]))(?![a-z])/gi; // also '8:20:am'
 const BARE_TIME_RE = /(?<![\d:/$])(1[0-2]|0?[1-9]):([0-5]\d)(?!\s*(?:\/|min|mi\b|pace|\d))/gi;
+const MIL_RE = /(?<![\d:/#$.-])(0[5-9])([0-5]\d)(?![\d:/.-])/g;                          // "rolls at 0830"
+const SHARP_RE = /(?<![\d:/$])(1[0-2]|[5-9])\s*(?:sharp|o['’]?clock)(?![a-z])/gi;       // "rolls out at 9 sharp"
 const NOON_RE = /(?<![a-z])(noon|sunrise|sunset)(?![a-z])/gi;
-const CANCEL_RE = /\bcancel|\bno run\b|not running|postponed|rain(?:ed)? out|no club run|called off/i;
+const CANCEL_RE = /\bcancel|\bno run\b|\bno ride\b|not (?:running|riding)|postponed|rain(?:ed)? out|no club (?:run|ride)|called off/i;
 const NOT_A_RUN_RE = /\b(yoga|strength (?:training|class)|conditioning|wellness walk|clinic|webinar|class|workshop|volunteer|packet pick-?up)\b/i;
-const RECAP_RE = /\b(thank(s| you)|crushed|recap|what a (run|morning|night)|shout ?out|killed it|great turnout)\b/i;
+// Bike groups also post about classes, repair days and races; those count only when the text says it's a group ride
+const NOT_A_RIDE_RE = /(?<!world[\s-])\bclass(?:es)?\b(?!\s*(?:\d|[iv]+\b))|\b(?:clinic|webinar|workshop|volunteer|gala|campout|tune-?ups?|repair (?:clinic|day|station|night)|time trial|criterium|goldsprints?|bike polo|swap meet)\b/i;
+const NIGHT_RE = /\b(?:night|tonight|evening|sunset|moon|lights|after work|hoppy hour|happy hour)\b/i;
+const RECAP_RE = /\b(thank(s| you)|crushed|recap|what a (run|ride|morning|night)|shout ?out|killed it|great turnout)\b/i;
 const EXPLICIT_PLACE_RE = /(?:📍|📌|location\s*[:\-]|where\s*[:\-]|meet(?:ing)?(?: up)?\s+(?:at|@)|start(?:ing)?\s+(?:at|from)|meet\s*[:\-])\s*([^\n.!|•·]{3,70})/gi;
 
-// Run-type tags, read from post text and set per club in clubs.json
+// Run- and ride-type tags, read from post text and set per club in clubs.json. 'only' limits a tag to runs or rides.
 export const TAGS = {
-  trail: { label: "Trail", icon: "🌵", re: /\btrails?\b(?!\s*head)|singletrack|single track|\bdirt\b/i },
-  workout: { label: "Workout", icon: "⏱️", re: /\btrack\b|interval|repeats|speed ?work|tempo|fartlek|\bworkout/i },
+  trail: { only: "run", label: "Trail", icon: "🌵", re: /\btrails?\b(?!\s*head)|singletrack|single track|\bdirt\b/i },
+  workout: { only: "run", label: "Workout", icon: "⏱️", re: /\btrack\b|interval|repeats|speed ?work|tempo|fartlek|\bworkout/i },
   women: { label: "Women", icon: "💜", re: /\b(women|womens|women's|ladies|girls|female|womxn|mujeres)\b/i },
   lgbtq: { label: "LGBTQ+", icon: "🏳️‍🌈", re: /lgbt|queer|\bpride\b|\blez\b|\bgay\b|\btrans\b/i },
   beer: { label: "Beer after", icon: "🍺", re: /\bbeers?\b|brewery|brewing|\bpints?\b|taproom|\bales\b/i },
   coffee: { label: "Coffee after", icon: "☕", re: /coffee|latte|espresso|matcha|\bcaf[eé]\b/i },
   dogs: { label: "Dogs welcome", icon: "🐕", re: /\bdogs?\b|\bpups?\b|pupp(y|ies)|doggo/i },
-  walkers: { label: "Walkers welcome", icon: "🚶", re: /\bwalk(ers|ing)?\b|walk\/run/i },
-  long: { label: "Long run", icon: "🛣️", re: /long run|half marathon|\bmarathon|\b(1\d|[2-9]\d)\s*(mi|miles)\b/i },
+  walkers: { only: "run", label: "Walkers welcome", icon: "🚶", re: /\bwalk(ers|ing)?\b|walk\/run/i },
+  long: { only: "run", label: "Long run", icon: "🛣️", re: /long run|half marathon|\bmarathon|\b(1\d|[2-9]\d)\s*(mi|miles)\b/i },
   social: { label: "Social", icon: "🎉", re: /\bsocial\b|all paces|all levels|beginners?|no one left behind|newbies/i },
+  gravel: { only: "bike", label: "Gravel", icon: "🪨", re: /\bgravel/i },
+  nodrop: { only: "bike", label: "No-drop", icon: "🤝", re: /no[\s-]?drop|nobody (?:gets )?(?:left|dropped)|party[\s-]pace/i },
 };
-export const tagsIn = (text) => Object.entries(TAGS).filter(([, t]) => t.re.test(text || "")).map(([k]) => k);
+export const tagsIn = (text, kind = "run") => Object.entries(TAGS).filter(([, t]) => (!t.only || t.only === kind) && t.re.test(text || "")).map(([k]) => k);
+
+// Which bikes a ride suits, when the post says so: ["road"], ["mtb"], or both for gravel. null = it doesn't say.
+const MTB_RE = /\bmtb\b|\be-?mtb\b|mountain[\s-]?bik|single\s?track|hard\s?tail|full squish/i;
+const ROAD_RE = /\broad (?:ride|bikes?|cycling)\b|\bpaceline\b|\broadies?\b/i;
+export function bikesIn(text) {
+  const mtb = MTB_RE.test(text || ""), road = ROAD_RE.test(text || "");
+  if (/\bgravel\b/i.test(text || "") || (mtb && road)) return ["road", "mtb"];
+  return mtb ? ["mtb"] : road ? ["road"] : null;
+}
 
 // "3-5 miles", "6 mi", "5K", "half marathon" -> a short label like "3–5 mi"
 export function distanceIn(text) {
@@ -152,7 +168,7 @@ function km(a, b) {
   return Math.hypot((a[1] - b[1]) * kx, (a[0] - b[0]) * 110.54);
 }
 
-function findMentions(text, postDate, matchers) {
+function findMentions(text, postDate, matchers, { home = null, kind = "run" } = {}) {
   const low = norm(text);
   const days = [], times = [], places = [];
 
@@ -198,12 +214,15 @@ function findMentions(text, postDate, matchers) {
     const t = hhmm(m[1], m[2], m[3] || m[4]);
     if (plausible(t)) times.push({ at: m.index, time: t });
   }
+  for (const m of text.matchAll(MIL_RE)) if (free(m.index)) { taken.push([m.index, m.index + m[0].length]); times.push({ at: m.index, time: `${m[1]}:${m[2]}` }); }
   const anyPm = /\d\s*p\.?\s?m/i.test(text), anyAm = /\d\s*a\.?\s?m/i.test(text);
-  for (const m of text.matchAll(BARE_TIME_RE)) if (free(m.index)) {
+  for (const m of [...text.matchAll(BARE_TIME_RE), ...text.matchAll(SHARP_RE)]) if (free(m.index)) {
     const h = +m[1];
+    const mins = /^\d\d$/.test(m[2] || "") ? m[2] : "00";
     // No am/pm written: runs before 5 are afternoon; otherwise follow the rest of the post, else guess
-    const ap = h === 12 || h <= 4 ? "p" : anyPm && !anyAm ? "p" : anyAm && !anyPm ? "a" : /morning|sunrise|coffee/i.test(text) ? "a" : "p";
-    const t = hhmm(m[1], m[2], ap);
+    const ap = h === 12 || h <= 4 ? "p" : anyPm && !anyAm ? "p" : anyAm && !anyPm ? "a" : /morning|sunrise|coffee/i.test(text) ? "a"
+      : kind === "bike" && h >= 7 && !NIGHT_RE.test(text) ? "a" : "p"; // rides at 7 to 11 are mornings unless the post says night
+    const t = hhmm(m[1], mins, ap);
     if (plausible(t)) times.push({ at: m.index, time: t, guessed: true });
   }
   for (const m of text.matchAll(NOON_RE)) {
@@ -222,7 +241,9 @@ function findMentions(text, postDate, matchers) {
       cands.push({ at: i, end: i + name.length, trails: list, kind: "trail" });
     }
   }
-  cands.sort((a, b) => (b.end - b.at) - (a.end - a.at));
+  // Longest name first. Two branches with the same name (Best Pizza and Brew): the one nearer the club's usual area
+  const far = (c) => (home && c.place ? km([c.place.lat, c.place.lng], home) : 0);
+  cands.sort((a, b) => (b.end - b.at) - (a.end - a.at) || far(a) - far(b));
   for (const c of cands) if (!places.some((p) => c.at < p.end && c.end > p.at)) places.push(c);
   if (!places.length) {
     for (const m of text.matchAll(EXPLICIT_PLACE_RE)) {
@@ -230,6 +251,8 @@ function findMentions(text, postDate, matchers) {
       if (raw && (/\s/.test(raw) || !/^@?[a-z0-9_.]+$/i.test(raw))) places.push({ at: m.index, end: m.index + m[0].length, text: raw, kind: "text" });
     }
   }
+  // "START: Solana Beach Station" beats the route name that came first
+  for (const p of places) p.start = /(?:\bstart|\bmeet(?:ing)? (?:at|point|spot)|📍)\s*:?\s*$/i.test(text.slice(Math.max(0, p.at - 20), p.at));
   days.sort((a, b) => a.at - b.at);
   times.sort((a, b) => a.at - b.at);
   places.sort((a, b) => a.at - b.at);
@@ -253,15 +276,17 @@ function resolvePlace(p, home) {
  * @param {string|Date} o.postedAt when it was posted (defaults to now)
  * @param {string} o.today       "YYYY-MM-DD" in Pacific time (defaults to today)
  * @param {object} o.matchers    from buildMatchers()
+ * @param {{dow:number,time:string}[]} [o.usualTimes] usual start times, to settle am/pm when a post doesn't say
+ * @param {"run"|"bike"} [o.kind] run club or bike group
  * @param {[number,number]} [o.home] club's usual area, to pick between same-named trails
  */
-export function parsePost({ text, postedAt = new Date(), today = pacificDate(), matchers, home = null, strict = false, needTime = false }) {
+export function parsePost({ text, postedAt = new Date(), today = pacificDate(), matchers, home = null, strict = false, needTime = false, kind = "run", usualTimes = [] }) {
   // needTime (for Instagram): a run must say when it starts, so calendar grids and photos don't become runs
   // strict (for long web pages): a run needs its own time; nothing is borrowed from elsewhere on the page
   text = (text || "").replace(/\r/g, "");
   const postDate = pacificDate(postedAt);
   const window = new Set(weekWindow(today));
-  const { days, times, places } = findMentions(text, postDate, matchers);
+  const { days, times, places } = findMentions(text, postDate, matchers, { home, kind });
   if (!days.length) return [];
   const recap = RECAP_RE.test(text);
 
@@ -269,6 +294,9 @@ export function parsePost({ text, postedAt = new Date(), today = pacificDate(), 
   const groups = [];
   for (const d of days) {
     const g = groups[groups.length - 1];
+    // "Dec 19th 8:20am Saturday ride": the weekday repeats the date just before it on the same line
+    const said = g?.days.find((x) => x.date && !x.relative);
+    if (said && !d.date && dowOf(said.date) === d.dow && !d.recurring && !/\n/.test(text.slice(said.at, d.at))) continue;
     if (g && /^[\s,&/+|·•-]*(and|or)?[\s,&/+|·•-]*$/i.test(text.slice(g.end, d.at))) { g.days.push(d); g.end = Math.max(g.end, d.end); }
     else groups.push({ at: d.at, end: d.end, days: [d] });
   }
@@ -292,12 +320,14 @@ export function parsePost({ text, postedAt = new Date(), today = pacificDate(), 
     const t = times.find(inSeg) || [...times].reverse().find(before) || (!strict && !cancelled && onlyTime.length === 1 ? onlyTime[0] : null);
     if (strict && !t) return;
     if (needTime && !t && !cancelled && !g.days.some((d) => d.when)) return;
-    if (NOT_A_RUN_RE.test(segText) && !/\brun\b/i.test(segText)) return;
+    if (kind === "bike" ? NOT_A_RIDE_RE.test(segText) && !/\b(?:group|social|coffee|road|night|gravel) ride|field trip\b/i.test(segText)
+      : NOT_A_RUN_RE.test(segText) && !/\brun\b/i.test(segText)) return;
     const segPlaces = places.filter(inSeg);
     // Prefer a spot right after the day, then one earlier in the same sentence, then anything later
     const sentenceEnd = Math.min(...["\n", ". ", "! ", "? "].map((c) => { const k = text.indexOf(c, g.end - 1); return k === -1 ? text.length : k; }));
     const nearAfter = segPlaces.filter((x) => x.at - g.end < 60 && x.at < sentenceEnd);
-    const p = (nearAfter.length ? longest(nearAfter) : null)
+    const p = (segPlaces.some((x) => x.at >= sentenceEnd) ? segPlaces.find((x) => x.start && x.at - g.end < 200) : null)
+      || (nearAfter.length ? longest(nearAfter) : null)
       || [...places].reverse().find(before)
       || (segPlaces.length ? segPlaces[0] : null)
       || (!strict && !cancelled && onlyPlace.length === 1 ? onlyPlace[0] : null);
@@ -327,17 +357,21 @@ export function parsePost({ text, postedAt = new Date(), today = pacificDate(), 
     for (const date of new Set(dates)) {
       if (!window.has(date)) continue;
       if (!t && !p && !cancelled) continue; // a bare weekday mention is not a run
+      const flipped = t?.guessed && `${String((+t.time.slice(0, 2) + 12) % 24).padStart(2, "0")}${t.time.slice(2)}`;
+      const usualSays = t?.guessed && usualTimes.filter((u) => u.dow === dowOf(date)).map((u) => u.time);
+      const time = usualSays && !usualSays.includes(t.time) && usualSays.includes(flipped) ? flipped : t?.time || null;
       events.push({
         date,
-        time: t?.time || null,
+        time,
         when: t?.when || g.days.find((d) => d.when)?.when || null,
-        timeGuessed: !!t?.guessed,
+        timeGuessed: !!t?.guessed && !usualSays.includes(time),
         place,
         trailIds,
         cancelled,
         confidence: (t ? 1 : 0) + (p ? 1 : 0) + (explicit.length ? 1 : 0) >= 2 ? "high" : "medium",
         distance: distanceIn(segText),
-        tags: tagsIn(segText),
+        tags: tagsIn(segText, kind),
+        ...(kind === "bike" ? { bikes: bikesIn(segText) } : {}),
         snippet: segText.trim().slice(0, 160),
       });
     }

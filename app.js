@@ -1,4 +1,4 @@
-// TrailTrak app: trail map, highlights, and which clubs meet where this week.
+// TrailTrak app: trail map, highlights, and which run clubs and bike groups meet where this week.
 import { buildMatchers, parsePost, pacificDate, weekWindow, dowOf, DOW, daysBetween, TAGS, distanceRange, cleanOcrText } from "./parser.js";
 
 const CLUB_COLORS = ["#f25c05", "#6a4c93", "#d99a00", "#3e8e5e", "#d6336c", "#1b7f9e", "#b5541b", "#8e5cc4",
@@ -10,11 +10,18 @@ const TERRAIN = {
 const NEAR_KM = 0.45;      // a meetup within this distance of a trail counts as "meeting there"
 const LOCAL_KEY = "trailtrak.localRuns.v1";
 const PREFS_KEY = "trailtrak.prefs.v1";
+// Rides go farther than runs, so "short" means something different for each
 const DIST = {
-  any: { label: "Any distance" },
-  short: { label: "Up to 5K", test: ([lo]) => lo <= 3.5 },
-  mid: { label: "3–6 mi", test: ([lo, hi]) => hi >= 3 && lo <= 6 },
-  long: { label: "6+ mi", test: ([, hi]) => hi >= 6 },
+  any: { run: "Any distance", bike: "Any distance", all: "Any distance" },
+  short: { run: "Up to 5K", bike: "Up to 15 mi", all: "Short", test: ([lo], bike) => lo <= (bike ? 15 : 3.5) },
+  mid: { run: "3–6 mi", bike: "15–30 mi", all: "Medium", test: ([lo, hi], bike) => (bike ? hi >= 15 && lo <= 30 : hi >= 3 && lo <= 6) },
+  long: { run: "6+ mi", bike: "30+ mi", all: "Long", test: ([, hi], bike) => hi >= (bike ? 30 : 6) },
+};
+// Glow on bike-legal trails: green = mountain, red = road, purple = both
+const RIDE = {
+  mtb: { color: "#22a04a", label: "Mountain bike", short: "Mountain", hint: "dirt, bikes allowed" },
+  road: { color: "#e5263b", label: "Road bike", short: "Road", hint: "paved bike paths" },
+  both: { color: "#7b3fb5", label: "Mountain + road", short: "Both", hint: "hard-packed, or part paved" },
 };
 
 const state = {
@@ -22,6 +29,7 @@ const state = {
   events: [], selected: new Set(), terrain: { "off-road": true, "on-road": true }, busyOnly: false,
   day: "all", clubFilter: "", textFilter: "", tab: "trails", today: pacificDate(),
   // filters the runner sets; favorites and "my clubs" are remembered on this device
+  mode: "all", bike: "all", // what to show: everything, runs, or rides (all / mtb / road)
   favs: new Set(), myOnly: false, tod: "all", dist: "any", tags: new Set(),
 };
 
@@ -34,16 +42,31 @@ const prefs = {
       const p = JSON.parse(localStorage.getItem(PREFS_KEY) || "{}");
       state.favs = new Set(p.favs || []);
       state.myOnly = !!p.myOnly && state.favs.size > 0; // starred clubs are the default view
+      if (["all", "run", "bike"].includes(p.mode)) state.mode = p.mode;
+      if (["all", "mtb", "road"].includes(p.bike)) state.bike = p.bike;
     } catch { /* storage blocked: start fresh */ }
   },
   save() {
-    try { localStorage.setItem(PREFS_KEY, JSON.stringify({ favs: [...state.favs], myOnly: state.myOnly })); } catch { /* private mode */ }
+    try { localStorage.setItem(PREFS_KEY, JSON.stringify({ favs: [...state.favs], myOnly: state.myOnly, mode: state.mode, bike: state.bike })); } catch { /* private mode */ }
   },
 };
 const store = {
   get() { try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]"); } catch { return []; } },
   set(v) { try { localStorage.setItem(LOCAL_KEY, JSON.stringify(v)); } catch { /* private mode */ } },
 };
+
+// ---------- runs and rides ----------
+const isBike = (c) => c.kind === "bike";
+const clubOf = (e) => state.clubById.get(e.clubId);
+/** "3 runs", "1 ride", or "4 meetups" when both kinds are in view */
+const noun = (n, kind = state.mode) => `${{ run: "run", bike: "ride" }[kind] || "meetup"}${n === 1 ? "" : "s"}`;
+const kindOf = (evs) => { const k = new Set(evs.map((e) => (isBike(clubOf(e)) ? "bike" : "run"))); return k.size === 1 ? [...k][0] : "all"; };
+const clubsWord = () => ({ run: "run clubs", bike: "bike groups" }[state.mode] || "run clubs and bike groups");
+const clubInMode = (c) => state.mode === "all" || (state.mode === "bike" ? isBike(c) && (state.bike === "all" || c.bikes.includes(state.bike)) : !isBike(c));
+/** Does this trail get a bike glow right now? Only while looking at rides. */
+const glows = (t) => state.mode === "bike" && !!t.ride && (state.bike === "all" || t.ride === "both" || t.ride === state.bike);
+const bikesLabel = (b) => (b?.length > 1 ? "Mountain + road" : b?.[0] === "mtb" ? "Mountain" : "Road");
+const bikeNote = (t) => (t.ride ? `${RIDE[t.ride].label} trail` : t.bikes === "no" ? "No bikes" : "Bikes: not listed, check signs");
 
 // ---------- formatting ----------
 function fmtTime(e) {
@@ -61,7 +84,7 @@ function fmtDay(iso, long = false) {
   return name;
 }
 const fmtDate = (iso) => `${MONTHS[+iso.slice(5, 7) - 1]} ${+iso.slice(8, 10)}`;
-const initials = (name) => name.replace(/[^A-Za-z0-9 ]/g, "").split(/\s+/).filter((w) => !/^(run|running|club|sd|the|of|san|diego|rc)$/i.test(w)).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || name.slice(0, 2).toUpperCase();
+const initials = (name) => name.replace(/[^A-Za-z0-9 ]/g, "").split(/\s+/).filter((w) => !/^(run|running|club|sd|the|of|san|diego|rc|bike|bikes|bicycle|bicycles|cycle|cycling|cc|county)$/i.test(w)).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || name.slice(0, 2).toUpperCase();
 
 function sourceBadge(e) {
   const s = e.source || {};
@@ -108,9 +131,13 @@ function nearName(t) {
 }
 // Which trails a run starts on or next to (named in the post, or within NEAR_KM of the meeting spot)
 function attachTrails(e) {
-  const ids = new Map((e.trailIds || []).map((id) => [id, 0]));
+  // A ride only counts as "on" a trail that allows bikes, and a road ride only on paved or hard-packed ones
+  const c = clubOf(e), rideBikes = c && isBike(c) ? e.bikes || c.bikes : null;
+  const fits = (t) => !rideBikes || (t.bikes !== "no" && (t.ride === "both" || (t.terrain === "on-road" ? t.ride === "road" && rideBikes.includes("road") : rideBikes.includes("mtb"))));
+  const ids = new Map((e.trailIds || []).filter((id) => state.byId.has(id) && fits(state.byId.get(id))).map((id) => [id, 0]));
   if (e.place?.lat != null) {
     for (const t of state.trails) {
+      if (!fits(t)) continue;
       const d = distToTrail(t, e.place.lat, e.place.lng);
       if (d < NEAR_KM && (!ids.has(t.id) || d < ids.get(t.id))) ids.set(t.id, d);
     }
@@ -138,6 +165,7 @@ async function load() {
     for (const line of f.geometry.coordinates) for (const [x, y] of line) { if (y < s) s = y; if (y > n) n = y; if (x < w) w = x; if (x > e) e = x; }
     return { id: f.properties.id, name: f.properties.name, terrain: f.properties.terrain, miles: f.properties.miles,
       surface: f.properties.surface, kind: f.properties.kind, center: f.properties.center, source: f.properties.source, park: f.properties.park,
+      bikes: f.properties.bikes, ride: f.properties.ride,
       bbox: [s, w, n, e], f, events: [] };
   });
   state.byId = new Map(state.trails.map((t) => [t.id, t]));
@@ -165,7 +193,7 @@ function collectEvents() {
 }
 
 // ---------- map ----------
-let map, trailPane, haloRenderer, trailRenderer, trailLayers = {}, haloLayer, pinLayer;
+let map, trailPane, haloRenderer, glowRenderer, glowLayer, legendEl, trailRenderer, trailLayers = {}, haloLayer, pinLayer;
 function initMap() {
   map = L.map("map", { zoomControl: false, preferCanvas: true, minZoom: 9, attributionControl: false }).setView([32.83, -117.12], 11);
   L.control.attribution({ prefix: false, position: "bottomright" }).addTo(map);
@@ -174,36 +202,57 @@ function initMap() {
   const esri = "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/";
   L.tileLayer(esri + "World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
     maxZoom: 19, maxNativeZoom: 16, className: "basemap",
-    attribution: '&copy; Esri, HERE, Garmin · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · City &amp; County of SD',
+    attribution: '&copy; Esri, HERE, Garmin · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · City &amp; County of SD · SANDAG',
   }).addTo(map);
   map.createPane("labels").style.zIndex = 430;
   map.getPane("labels").style.pointerEvents = "none";
   L.tileLayer(esri + "World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, maxNativeZoom: 16, pane: "labels" }).addTo(map);
+  map.createPane("bikeglow").style.zIndex = 403;
   map.createPane("halo").style.zIndex = 405;
   map.createPane("trails").style.zIndex = 410;
   map.createPane("top").style.zIndex = 420;
   trailRenderer = L.canvas({ pane: "trails", tolerance: 6 });
   haloRenderer = L.canvas({ pane: "halo", tolerance: 4 });
+  glowRenderer = L.canvas({ pane: "bikeglow", tolerance: 0 });
+  glowLayer = L.layerGroup().addTo(map);
   haloLayer = L.layerGroup().addTo(map);
   pinLayer = L.layerGroup().addTo(map);
 
   const legend = L.control({ position: "bottomleft" });
   legend.onAdd = () => {
-    const d = L.DomUtil.create("div", "legend");
-    d.innerHTML = `<div><i style="background:${TERRAIN["off-road"].color}"></i>Off-road: dirt, gravel, singletrack</div>
-      <div><i style="background:${TERRAIN["on-road"].color}"></i>On-road: paved paths, bikeways, boardwalks</div>
-      <div><i style="background:#f2b705;height:8px;opacity:.7"></i>Highlighted</div>`;
-    return d;
+    legendEl = L.DomUtil.create("div", "legend");
+    return legendEl;
   };
   legend.addTo(map);
-  map.on("zoomend", () => restyleTrails());
+  renderLegend();
+  map.on("zoomend", () => { restyleTrails(); glowLayer.eachLayer((l) => l.setStyle({ weight: glowWeight() })); });
+}
+function renderLegend() {
+  const glow = state.mode === "bike" ? Object.entries(RIDE).filter(([k]) => state.bike === "all" || k === "both" || k === state.bike) : [];
+  legendEl.innerHTML = glow.length ? `${glow.map(([, r]) => `<div><i style="background:${r.color};height:6px"></i>${r.label}: ${r.hint}</div>`).join("")}
+    <div><i style="background:#c9b7a6"></i>Faint: no bikes, or not listed</div>
+    <div><i style="background:#f2b705;height:8px;opacity:.7"></i>Highlighted by you</div>` : `<div><i style="background:${TERRAIN["off-road"].color}"></i>Off-road: dirt, gravel, singletrack</div>
+    <div><i style="background:${TERRAIN["on-road"].color}"></i>On-road: paved paths, bikeways, boardwalks</div>
+    <div><i style="background:#f2b705;height:8px;opacity:.7"></i>Highlighted by you</div>`;
+}
+// Colored glow under every bike trail, in Rides view
+const glowWeight = () => { const z = map.getZoom(); return z >= 15 ? 15 : z >= 13 ? 11 : z >= 11 ? 7 : 5; };
+function renderGlow() {
+  glowLayer.clearLayers();
+  for (const t of state.trails) {
+    if (!glows(t) || !state.terrain[t.terrain] || (state.busyOnly && !dayEvents(t.events).length)) continue;
+    L.polyline(t.f.geometry.coordinates.map((l) => l.map(([x, y]) => [y, x])), { color: RIDE[t.ride].color, weight: glowWeight(), opacity: 0.42, lineCap: "round", lineJoin: "round",
+      renderer: glowRenderer, pane: "bikeglow", interactive: false }).addTo(glowLayer);
+  }
 }
 const weightFor = (t) => {
   const z = map.getZoom();
   const base = z >= 15 ? 3.4 : z >= 13 ? 2.6 : z >= 11 ? 1.8 : 1.2;
   return t.events.length ? base + 1.2 : base;
 };
-const trailStyle = (t) => ({ color: TERRAIN[t.terrain].color, weight: weightFor(t), opacity: state.selected.size && !state.selected.has(t.id) ? 0.55 : 0.92, lineCap: "round", lineJoin: "round" });
+// In Rides view a bike trail's line takes its glow color: a blue line on a red glow would read as purple
+const lineColor = (t) => (glows(t) ? RIDE[t.ride].color : TERRAIN[t.terrain].color);
+const trailStyle = (t) => ({ color: lineColor(t), weight: weightFor(t), opacity: state.mode === "bike" && !glows(t) ? 0.22 : state.selected.size && !state.selected.has(t.id) ? 0.55 : 0.92, lineCap: "round", lineJoin: "round" });
 
 function renderTrails() {
   for (const l of Object.values(trailLayers)) map.removeLayer(l);
@@ -222,6 +271,7 @@ function renderTrails() {
     layer.addTo(map);
     trailLayers[terrain] = layer;
   }
+  renderGlow();
   $("#nOff").textContent = state.trails.filter((t) => t.terrain === "off-road").length.toLocaleString();
   $("#nOn").textContent = state.trails.filter((t) => t.terrain === "on-road").length.toLocaleString();
 }
@@ -230,8 +280,8 @@ function restyleTrails() {
   renderHalos();
 }
 function tipHtml(t) {
-  const n = dayEvents(t.events).length;
-  return `<b>${esc(t.name)}</b><br><span style="color:${TERRAIN[t.terrain].color};font-weight:600">${TERRAIN[t.terrain].label}</span> · ${t.miles} mi${n ? ` · <b style="color:#f25c05">${n} club run${n > 1 ? "s" : ""}</b>` : ""}`;
+  const evs = dayEvents(t.events), n = evs.length;
+  return `<b>${esc(t.name)}</b><br><span style="color:${TERRAIN[t.terrain].color};font-weight:600">${TERRAIN[t.terrain].label}</span> · ${t.miles} mi${n ? ` · <b style="color:#f25c05">${n} club ${noun(n, kindOf(evs))}</b>` : ""}${state.mode === "run" ? "" : `<br>${t.ride ? `<span class="rdot" style="background:${RIDE[t.ride].color}"></span>` : ""}${bikeNote(t)}`}`;
 }
 function renderHalos() {
   haloLayer.clearLayers();
@@ -240,7 +290,7 @@ function renderHalos() {
     const t = state.byId.get(id);
     const latlngs = t.f.geometry.coordinates.map((l) => l.map(([x, y]) => [y, x]));
     L.polyline(latlngs, { color: "#f2b705", weight: z >= 14 ? 16 : 12, opacity: 0.55, renderer: haloRenderer, pane: "halo", interactive: false }).addTo(haloLayer);
-    const top = L.polyline(latlngs, { color: TERRAIN[t.terrain].color, weight: z >= 14 ? 5.5 : 4.5, opacity: 1, pane: "top", renderer: L.canvas({ pane: "top", tolerance: 6 }) });
+    const top = L.polyline(latlngs, { color: lineColor(t), weight: z >= 14 ? 5.5 : 4.5, opacity: 1, pane: "top", renderer: L.canvas({ pane: "top", tolerance: 6 }) });
     top.bindTooltip(() => tipHtml(t), { sticky: true, className: "trail-tip" });
     top.on("click", (ev) => { L.DomEvent.stopPropagation(ev); toggleTrail(id); });
     top.addTo(haloLayer);
@@ -276,7 +326,7 @@ function renderPins() {
     const color = clubs.length === 1 ? state.clubById.get(clubs[0]).color : "#6a4c93";
     const label = clubs.length === 1 ? initials(state.clubById.get(clubs[0]).name) : String(clubs.length);
     const icon = L.divIcon({ className: "", iconSize: [30, 30], iconAnchor: [15, 30], popupAnchor: [0, -28],
-      html: `<div class="pin" style="background:${live.length ? color : "#aaa"}"><span>${esc(label)}</span></div>` });
+      html: `<div class="pin${kindOf(evs) === "bike" ? " bike" : ""}" style="background:${live.length ? color : "#aaa"}"><span>${esc(label)}</span></div>` });
     const m = L.marker([evs[0].place.lat, evs[0].place.lng], { icon, riseOnHover: true, title: evs[0].place.name });
     m.bindPopup(() => popupHtml(evs), { maxWidth: 300 });
     m.on("popupopen", (p) => {
@@ -294,28 +344,49 @@ function popupHtml(evs) {
   return `<div class="pop"><h5>${esc(evs[0].place.name)}${evs[0].place.approx ? ' <small style="color:#999;font-weight:400">(approx. spot)</small>' : ""}</h5>
     <ul>${evs.map((e) => {
       const c = state.clubById.get(e.clubId);
-      return `<li${e.cancelled ? ' style="opacity:.55;text-decoration:line-through"' : ""}><span class="t">${fmtDay(e.date)}<br>${fmtTime(e)}</span><span class="cdot" style="background:${c.color}"></span><span>${esc(c.name)}</span></li>`;
+      return `<li${e.cancelled ? ' style="opacity:.55;text-decoration:line-through"' : ""}><span class="t">${fmtDay(e.date)}<br>${fmtTime(e)}</span><span class="cdot" style="background:${c.color}"></span><span>${isBike(c) ? "🚲 " : ""}${esc(c.name)}</span></li>`;
     }).join("")}</ul>
-    ${near.length ? `<button class="btn purple" data-near style="padding:7px 12px;font-size:13px">Highlight ${near.length} nearby trail${near.length > 1 ? "s" : ""}</button>` : `<div class="hint" style="margin-top:6px">Street run: no mapped trail right here.</div>`}</div>`;
+    ${near.length ? `<button class="btn purple" data-near style="padding:7px 12px;font-size:13px">Highlight ${near.length} nearby trail${near.length > 1 ? "s" : ""}</button>` : `<div class="hint" style="margin-top:6px">Starts on the street: no mapped trail right here.</div>`}</div>`;
 }
 
 // ---------- filters ----------
 const hourOf = (e) => (e.time ? +e.time.slice(0, 2) : e.when === "morning" || e.when === "sunrise" ? 8 : e.when ? 18 : null);
-/** Every filter except the day: my clubs, time of day, distance, run type, terrain */
+/** Every filter except the day: runs or rides, my clubs, time of day, distance, type, terrain */
 function passes(e) {
+  const bike = isBike(clubOf(e));
+  if (state.mode !== "all" && bike !== (state.mode === "bike")) return false;
+  if (state.mode === "bike" && state.bike !== "all" && !(e.bikes || clubOf(e).bikes).includes(state.bike)) return false;
   if (state.myOnly && !state.favs.has(e.clubId)) return false;
   if (state.clubFilter && e.clubId !== state.clubFilter) return false;
   if (state.tod !== "all") {
     const h = hourOf(e);
     if (h == null || (state.tod === "am" ? h >= 12 : h < 12)) return false;
   }
-  if (state.dist !== "any" && !(e.range && DIST[state.dist].test(e.range))) return false;
+  if (state.dist !== "any" && !(e.range && DIST[state.dist].test(e.range, bike))) return false;
   if (state.tags.size && !e.tags.some((t) => state.tags.has(t))) return false;
   if (e.terrain && !state.terrain[e.terrain]) return false;
   return true;
 }
 function dayEvents(evs) { return evs.filter((e) => (state.day === "all" || e.date === state.day) && passes(e)); }
 function filterCount() { return (state.tod !== "all") + (state.dist !== "any") + state.tags.size; }
+/** Switch between everything, runs, and rides (and mountain / road rides) */
+function setMode(mode, bike = state.bike) {
+  state.mode = mode;
+  state.bike = bike;
+  // Drop choices that don't exist in the new view
+  if (state.clubFilter && !clubInMode(state.clubById.get(state.clubFilter))) state.clubFilter = "";
+  for (const t of [...state.tags]) if (!tagShown(TAGS[t])) state.tags.delete(t);
+  prefs.save();
+  renderMode(); renderLegend();
+  renderDays(); renderPins(); renderTrails(); renderHalos(); renderFilterBar();
+  renderWeekTab(); renderTrailsTab(); renderClubsTab();
+}
+const tagShown = (t) => !t.only || state.mode === "all" || t.only === state.mode;
+function renderMode() {
+  $("#mode").querySelectorAll("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === state.mode));
+  $("#submode").hidden = state.mode !== "bike";
+  $("#submode").querySelectorAll("[data-bike]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.bike === state.bike));
+}
 function rerender() {
   renderDays(); renderPins(); renderWeekTab(); renderTrailsTab(); renderFilterBar();
   if (state.busyOnly) renderTrails(); else restyleTrails();
@@ -331,10 +402,10 @@ function renderFilterBar() {
   if (pop.hidden) return;
   const opt = (group, key, label, on) => `<button class="opt" data-${group}="${key}" aria-pressed="${on}">${label}</button>`;
   pop.innerHTML = `<div class="fp-head"><b>Filters</b><button class="icon-btn" id="fpClose" aria-label="Close filters">✕</button></div>
-    <div class="fp-sec"><h5>Distance</h5><div class="opts">${Object.entries(DIST).map(([k, d]) => opt("dist", k, d.label, state.dist === k)).join("")}</div>
-      ${state.dist !== "any" ? '<p class="hint">Runs that don\'t list a distance are hidden.</p>' : ""}</div>
-    <div class="fp-sec"><h5>Run type <small class="hint">(any of)</small></h5><div class="opts">${Object.entries(TAGS).map(([k, t]) => opt("tag", k, `${t.icon} ${t.label}`, state.tags.has(k))).join("")}</div></div>
-    <div class="btn-row"><button class="btn alt" id="fpReset">Reset filters</button><button class="btn purple" id="fpDone">${(() => { const n = state.events.filter((e) => passes(e) && (state.day === "all" || e.date === state.day) && !e.cancelled).length; return `Show ${n} run${n === 1 ? "" : "s"}`; })()}</button></div>`;
+    <div class="fp-sec"><h5>Distance</h5><div class="opts">${Object.entries(DIST).map(([k, d]) => opt("dist", k, d[state.mode], state.dist === k)).join("")}</div>
+      ${state.dist !== "any" ? `<p class="hint">${state.mode === "all" ? "Short is up to 5K for runs and 15 miles for rides; long is 6+ and 30+ miles. " : ""}Meetups that don't list a distance are hidden.</p>` : ""}</div>
+    <div class="fp-sec"><h5>Type <small class="hint">(any of)</small></h5><div class="opts">${Object.entries(TAGS).filter(([, t]) => tagShown(t)).map(([k, t]) => opt("tag", k, `${t.icon} ${t.label}`, state.tags.has(k))).join("")}</div></div>
+    <div class="btn-row"><button class="btn alt" id="fpReset">Reset filters</button><button class="btn purple" id="fpDone">${(() => { const n = state.events.filter((e) => passes(e) && (state.day === "all" || e.date === state.day) && !e.cancelled).length; return `Show ${n} ${noun(n)}`; })()}</button></div>`;
 }
 function toggleFilterPop(open = $("#filterpop").hidden) {
   $("#filterpop").hidden = !open;
@@ -346,9 +417,9 @@ function renderDays() {
   const live = state.events.filter((e) => passes(e) && !e.cancelled);
   const count = (d) => live.filter((e) => e.date === d).length;
   const tod = (k, label, title) => `<button data-tod="${k}" aria-pressed="${state.tod === k}" title="${title}">${label}</button>`;
-  $("#days").innerHTML = `<div class="tod" role="group" aria-label="Time of day">${tod("all", "Any", "Any time")}${tod("am", "☀️ AM", "Morning runs")}${tod("pm", "🌙 PM", "Afternoon and evening runs")}</div>` +
-    `<button class="day" data-day="all" aria-pressed="${state.day === "all"}"><b>All week</b><small>${live.length} runs</small></button>` +
-    days.map((d) => `<button class="day" data-day="${d}" aria-pressed="${state.day === d}" aria-label="${fmtDay(d, true)} ${fmtDate(d)}, ${count(d)} runs"><b>${fmtDay(d)}</b><small>${fmtDate(d)} · ${count(d)}</small></button>`).join("");
+  $("#days").innerHTML = `<div class="tod" role="group" aria-label="Time of day">${tod("all", "Any", "Any time")}${tod("am", "☀️ AM", "Mornings")}${tod("pm", "🌙 PM", "Afternoons and evenings")}</div>` +
+    `<button class="day" data-day="all" aria-pressed="${state.day === "all"}"><b>All week</b><small>${live.length} ${noun(live.length)}</small></button>` +
+    days.map((d) => `<button class="day" data-day="${d}" aria-pressed="${state.day === d}" aria-label="${fmtDay(d, true)} ${fmtDate(d)}, ${count(d)} ${noun(count(d))}"><b>${fmtDay(d)}</b><small>${fmtDate(d)} · ${count(d)}</small></button>`).join("");
 }
 function setDay(d) {
   state.day = d;
@@ -365,14 +436,14 @@ function setTab(tab) {
 
 function runRow(e, { showDay = true, showPlace = true } = {}) {
   const c = state.clubById.get(e.clubId);
-  const terrain = e.terrain ? `<span class="terrain ${e.terrain}">${TERRAIN[e.terrain].label}</span>` : `<span class="terrain street">Streets</span>`;
-  const where = e.place ? `${esc(e.place.name)}${e.place.fromUsual ? " (usual spot)" : ""}` : "Location in post";
+  const terrain = e.terrain ? `<span class="terrain ${e.terrain}">${TERRAIN[e.terrain].label}</span>` : !e.place || (isBike(c) && (e.bikes || c.bikes).includes("mtb")) ? "" : `<span class="terrain street">Streets</span>`;
+  const where = e.place ? `${esc(e.place.name)}${e.place.fromUsual ? " (usual spot)" : ""}` : (e.source?.url ? "Location in post" : "Start changes weekly: check with the club");
   const tags = (e.tags || []).map((t) => TAGS[t] && `<span class="tag" title="${TAGS[t].label}">${TAGS[t].icon}<span> ${TAGS[t].label}</span></span>`).join("");
   return `<li class="${e.cancelled ? "cancelled" : ""}" data-ev="${esc(e.id)}">
     <div class="when-col">${showDay ? `<b>${fmtDay(e.date)}</b><small>${fmtDate(e.date)} · ${fmtTime(e)}</small>` : `<b>${fmtTime(e)}</b><small>${fmtDay(e.date)}</small>`}</div>
-    <div><span class="club-name"><span class="cdot" style="background:${c.color}"></span>${esc(c.name)}${state.favs.has(c.id) ? '<span class="fav-mark" title="One of your clubs">★</span>' : ""}</span>
+    <div><span class="club-name"><span class="cdot" style="background:${c.color}"></span>${isBike(c) ? "🚲 " : ""}${esc(c.name)}${state.favs.has(c.id) ? '<span class="fav-mark" title="One of your clubs">★</span>' : ""}</span>
       ${showPlace ? `<div class="where">📍 ${where}${e.distance ? ` · ${esc(e.distance)}` : ""}</div>` : e.distance ? `<div class="where">${esc(e.distance)}</div>` : ""}
-      <div class="pill-row">${showPlace ? terrain : ""}${sourceBadge(e)}${e.timeGuessed ? '<span class="src usual" title="The post gave no am/pm">am/pm guessed</span>' : ""}</div>
+      <div class="pill-row">${showPlace ? terrain : ""}${isBike(c) ? `<span class="ride-pill">${bikesLabel(e.bikes || c.bikes)}</span>` : ""}${sourceBadge(e)}${e.timeGuessed ? '<span class="src usual" title="The post gave no am/pm">am/pm guessed</span>' : ""}</div>
       ${tags ? `<div class="tag-row">${tags}</div>` : ""}
     </div></li>`;
 }
@@ -392,20 +463,20 @@ function renderTrailsTab() {
     const busy = state.trails.filter((t) => t.miles >= 0.5 && clubsAt(t))
       .sort((a, b) => clubsAt(b) - clubsAt(a) || dayEvents(b.events).length - dayEvents(a.events).length || b.miles - a.miles).slice(0, 12);
     el.innerHTML = `<h2>Tap a trail to highlight it</h2>
-      <p class="lede">Tap any line on the map, or search above. You can highlight several at once. This tab then lists which run clubs meet on them ${dayNote}.</p>
+      <p class="lede">Tap any line on the map, or search above. You can highlight several at once. This tab then lists which ${clubsWord()} meet on them ${dayNote}.</p>${state.mode === "bike" ? `<p class="lede glowkey">${Object.entries(RIDE).filter(([k]) => state.bike === "all" || k === "both" || k === state.bike).map(([, r]) => `<span><i style="background:${r.color}"></i>${r.label}</span>`).join("")}</p>` : ""}
       <div class="empty">${EMPTY_ART}</div>
       <h3>Busiest trails ${dayNote}</h3>
       ${busy.length ? `<ul class="runs" style="border:1px solid var(--line);border-radius:14px">${busy.map((t) => {
-        const n = dayEvents(t.events).filter((e) => !e.cancelled).length;
-        return `<li data-trail="${t.id}" style="cursor:pointer;grid-template-columns:1fr auto"><div><span class="club-name"><span class="cdot" style="background:${TERRAIN[t.terrain].color};border-radius:3px"></span>${esc(t.name)}</span><div class="where">${TERRAIN[t.terrain].label} · ${t.miles} mi${nearName(t) ? ` · near ${esc(nearName(t))}` : ""}</div></div><b style="color:var(--poppy);align-self:center">${n} run${n > 1 ? "s" : ""}</b></li>`;
-      }).join("")}</ul>` : `<p class="no-runs">No club runs are mapped to a trail ${dayNote}.</p>`}`;
+        const live = dayEvents(t.events).filter((e) => !e.cancelled), n = live.length;
+        return `<li data-trail="${t.id}" style="cursor:pointer;grid-template-columns:1fr auto"><div><span class="club-name"><span class="cdot" style="background:${lineColor(t)};border-radius:3px"></span>${esc(t.name)}</span><div class="where">${TERRAIN[t.terrain].label} · ${t.miles} mi${nearName(t) ? ` · near ${esc(nearName(t))}` : ""}</div></div><b style="color:var(--poppy);align-self:center">${n} ${noun(n, kindOf(live))}</b></li>`;
+      }).join("")}</ul>` : `<p class="no-runs">No club ${noun(2)} are mapped to a trail ${dayNote}.</p>`}`;
     el.querySelectorAll("[data-trail]").forEach((li) => li.addEventListener("click", () => toggleTrail(li.dataset.trail, { fit: true })));
     return;
   }
 
   el.innerHTML = `<div style="display:flex;align-items:center;gap:8px"><h2 style="flex:1">${state.selected.size} highlighted trail${state.selected.size > 1 ? "s" : ""}</h2>
     <button class="btn alt" id="clearSel" style="padding:7px 12px;font-size:13px">Clear</button></div>
-    <p class="lede">Club runs ${dayNote} that start on or within about a quarter mile of each trail.</p>` +
+    <p class="lede">Club ${noun(2)} ${dayNote} that start on or within about a quarter mile of each trail.</p>` +
     [...state.selected].map((id) => {
       const t = state.byId.get(id);
       const evs = dayEvents(t.events);
@@ -414,10 +485,10 @@ function renderTrailsTab() {
         <header><h4><span>${esc(t.name)}</span>
           <button class="icon-btn" data-zoom="${id}" title="Zoom to trail">⤢</button>
           <button class="icon-btn" data-remove="${id}" title="Remove highlight">✕</button></h4>
-          <div class="meta"><span class="terrain ${t.terrain}">${T.label}</span><span>${t.miles} mi mapped</span>${nearName(t) ? `<span>near ${esc(nearName(t))}</span>` : ""}${t.surface ? `<span>Surface: ${esc(t.surface)}</span>` : ""}<span>${{ city: "City of SD official trail", county: "County Parks trail", osm: "OpenStreetMap" }[t.source] || ""}${t.park && !t.name.includes(t.park) ? ` · ${esc(t.park)}` : ""}</span></div>
+          <div class="meta"><span class="terrain ${t.terrain}">${T.label}</span><span>${t.miles} mi mapped</span><span class="bike-note">${t.ride ? `<span class="rdot" style="background:${RIDE[t.ride].color}"></span>` : "🚲 "}${bikeNote(t)}</span>${nearName(t) ? `<span>near ${esc(nearName(t))}</span>` : ""}${t.surface ? `<span>Surface: ${esc(t.surface)}</span>` : ""}<span>${{ city: "City of SD official trail", county: "County Parks trail", osm: "OpenStreetMap" }[t.source] || ""}${t.park && !t.name.includes(t.park) ? ` · ${esc(t.park)}` : ""}</span></div>
         </header>
         ${evs.length ? `<ul class="runs">${evs.map((e) => runRow(e, { showPlace: true })).join("")}</ul>`
-          : `<div class="no-runs">No club runs here ${dayNote}. ${state.day !== "all" ? '<a href="#" data-allweek>See the whole week</a>' : ""}</div>`}
+          : `<div class="no-runs">No club ${noun(2)} here ${dayNote}. ${state.day !== "all" ? '<a href="#" data-allweek>See the whole week</a>' : ""}</div>`}
       </article>`;
     }).join("");
   $("#clearSel").addEventListener("click", () => { state.selected.clear(); restyleTrails(); renderTrailsTab(); });
@@ -452,18 +523,20 @@ function renderWeekTab() {
   });
   const byDay = new Map();
   for (const e of evs) { if (!byDay.has(e.date)) byDay.set(e.date, []); byDay.get(e.date).push(e); }
-  const fresh = state.events.filter((e) => e.source?.type !== "usual").length;
-  el.innerHTML = `<h2>Club runs this week</h2>
-    <p class="lede">${state.events.length} runs from ${state.clubs.length} clubs · ${fresh} confirmed by a recent post or club site. The rest are each club's usual schedule.</p>
+  const inMode = state.events.filter((e) => clubInMode(clubOf(e)) && (state.mode !== "bike" || state.bike === "all" || (e.bikes || clubOf(e).bikes).includes(state.bike)));
+  const clubsIn = state.clubs.filter(clubInMode);
+  const fresh = inMode.filter((e) => e.source?.type !== "usual").length;
+  el.innerHTML = `<h2>${{ run: "Club runs", bike: state.bike === "mtb" ? "Mountain bike rides" : state.bike === "road" ? "Road rides" : "Bike rides" }[state.mode] || "Runs and rides"} this week</h2>
+    <p class="lede">${inMode.length} ${noun(inMode.length)} from ${clubsIn.length} ${clubsWord()} · ${fresh} confirmed by a recent post or club site. The rest are each club's usual schedule.</p>
     ${state.myOnly ? `<div class="notice" style="background:#f4effa;border-color:#d9cdea">Showing your ${state.favs.size} starred club${state.favs.size === 1 ? "" : "s"} only. <a href="#" id="showAll">Show all clubs</a></div>` : ""}
     ${filterCount() ? `<div class="notice" style="background:#fdfbf7;border-color:var(--line)">${filterCount()} filter${filterCount() > 1 ? "s" : ""} on. <a href="#" id="clearF">Clear filters</a></div>` : ""}
     <div class="filters">
       <input id="wq" type="search" placeholder="Filter by club or place" value="${esc(state.textFilter)}" />
-      <select id="wclub"><option value="">All clubs</option>${state.clubs.map((c) => `<option value="${c.id}" ${state.clubFilter === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select>
+      <select id="wclub"><option value="">All clubs</option>${clubsIn.map((c) => `<option value="${c.id}" ${state.clubFilter === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select>
     </div>
-    ${byDay.size ? [...byDay.entries()].map(([d, list]) => `<section class="daygroup"><h3>${fmtDay(d, true)} <small>${fmtDate(d)} · ${list.length} run${list.length > 1 ? "s" : ""}</small></h3>
+    ${byDay.size ? [...byDay.entries()].map(([d, list]) => `<section class="daygroup"><h3>${fmtDay(d, true)} <small>${fmtDate(d)} · ${list.length} ${noun(list.length, kindOf(list))}</small></h3>
       <ul class="runs">${list.map((e) => runRow(e, { showDay: false })).join("")}</ul></section>`).join("")
-      : `<div class="empty">${EMPTY_ART}<p>No runs match these filters.</p></div>`}`;
+      : `<div class="empty">${EMPTY_ART}<p>No ${noun(2)} match these filters.</p></div>`}`;
   const wq = $("#wq");
   wq.addEventListener("input", () => { state.textFilter = wq.value; const pos = wq.selectionStart; renderWeekTab(); const n = $("#wq"); n.focus(); n.setSelectionRange(pos, pos); });
   $("#wclub").addEventListener("change", (ev) => { state.clubFilter = ev.target.value; rerender(); });
@@ -476,9 +549,9 @@ function renderClubsTab() {
   const el = $("#v-clubs");
   const st = new Map((state.schedule?.clubs || []).map((s) => [s.id, s]));
   const igOn = state.schedule?.instagram === "on";
-  const usualText = (c) => (c.usual || []).map((u) => `${u.days.join("/")} ${u.time ? fmtTime(u) : u.when || ""}${u.place ? " · " + u.place : ""}`).join("; ") || "Rotating schedule: watch their posts";
-  const clubs = [...state.clubs].sort((a, b) => state.favs.has(b.id) - state.favs.has(a.id));
-  el.innerHTML = `<h2>${state.clubs.length} run clubs</h2>
+  const usualText = (c) => (c.usual || []).map((u) => `${u.days.join("/")} ${u.time ? fmtTime(u) : u.when || ""}${u.place ? " · " + u.place : ""}`).join("; ") || (c.note ? "" : "Rotating schedule: watch their posts");
+  const clubs = state.clubs.filter(clubInMode).sort((a, b) => state.favs.has(b.id) - state.favs.has(a.id));
+  el.innerHTML = `<h2>${clubs.length} ${clubsWord()}</h2>
     <p class="lede" style="margin-bottom:6px">Tap ☆ to star your clubs. With <b>★ My clubs</b> on, the map and schedule show only them.</p>
     <p class="lede">TrailTrak checks each club's Instagram and website at 12:00 AM and 12:00 PM Pacific and reads both captions and flyer images.</p>
     ${igOn ? "" : `<div class="notice"><b>Instagram reading is off.</b> Add an Instagram Graph API token to turn it on (see README). Until then, schedules come from club websites, posts added in "Add a post", and each club's usual schedule.</div>`}
@@ -486,17 +559,17 @@ function renderClubsTab() {
       const s = st.get(c.id);
       const n = state.events.filter((e) => e.clubId === c.id && !e.cancelled).length;
       const igState = !s ? "" : s.instagram.startsWith("@") ? `<span class="ok">✓ Instagram read (${s.posts} recent post${s.posts === 1 ? "" : "s"})</span>`
-        : s.instagram === "error" ? `<span class="warn">Instagram error</span>` : s.instagram === "no token" ? "Instagram: waiting for token" : "";
+        : s.instagram === "skipped" ? "" : s.instagram === "error" ? `<span class="warn">Instagram error</span>` : s.instagram === "no token" ? "Instagram: waiting for token" : "";
       const fav = state.favs.has(c.id);
       return `<article class="club-card${fav ? " fav" : ""}"><div class="av" style="background:${c.color}">${esc(initials(c.name))}</div>
         <div><h4 style="display:flex;gap:6px;align-items:start"><span style="flex:1">${esc(c.name)}</span>
           <button class="star" data-star="${c.id}" aria-pressed="${fav}" aria-label="${fav ? "Unstar" : "Star"} ${esc(c.name)}">${fav ? "★" : "☆"}</button></h4>
-          ${(c.tags || []).length ? `<div class="tag-row">${c.tags.map((t) => TAGS[t] && `<span class="tag">${TAGS[t].icon}<span> ${TAGS[t].label}</span></span>`).join("")}</div>` : ""}<div class="usual">${esc(c.area || "")} · <b style="color:var(--text)">${n} run${n === 1 ? "" : "s"} this week</b></div>
-          <div class="usual">Usually: ${esc(usualText(c))}</div>
+          ${(c.tags || []).length ? `<div class="tag-row">${c.tags.map((t) => TAGS[t] && `<span class="tag">${TAGS[t].icon}<span> ${TAGS[t].label}</span></span>`).join("")}</div>` : ""}<div class="usual">${isBike(c) ? `<span class="ride-pill">🚲 ${bikesLabel(c.bikes)}</span> ` : ""}${esc(c.area || "")} · <b style="color:var(--text)">${n} ${noun(n, isBike(c) ? "bike" : "run")} this week</b></div>
+          ${usualText(c) ? `<div class="usual">Usually: ${esc(usualText(c))}</div>` : ""}
           ${c.note ? `<div class="usual" style="color:#8a6400">⚠ ${esc(c.note)}</div>` : ""}
           <div class="links">${c.instagram ? `<a href="https://www.instagram.com/${esc(c.instagram)}/" target="_blank" rel="noopener">@${esc(c.instagram)}</a>` : ""}
             ${c.website ? `<a href="${esc(c.website)}" target="_blank" rel="noopener">Website</a>` : ""}
-            <a href="#" data-club="${c.id}">Show runs</a></div>
+            <a href="#" data-club="${c.id}">Show ${isBike(c) ? "rides" : "runs"}</a></div>
           ${s ? `<div class="status">${igState}${s.website === "ok" ? ' · <span class="ok">✓ site read</span>' : s.website === "error" ? ' · <span class="warn">site error</span>' : ""}</div>` : ""}
         </div></article>`;
     }).join("")}</div>`;
@@ -544,9 +617,9 @@ function renderAddTab() {
   el.dataset.ready = "1";
   const nowLocal = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
   el.innerHTML = `<h2>Add a club post</h2>
-    <p class="lede">Paste a caption or drop a screenshot of an Instagram post or flyer. TrailTrak reads the text (OCR for images), finds the day, time and meeting spot, and puts the runs on your map.</p>
+    <p class="lede">Paste a caption or drop a screenshot of an Instagram post or flyer. TrailTrak reads the text (OCR for images), finds the day, time and meeting spot, and puts the runs or rides on your map.</p>
     <div class="form">
-      <label>Club<select id="aClub">${state.clubs.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select></label>
+      <label>Club<select id="aClub">${[["Run clubs", false], ["Bike groups", true]].map(([l, b]) => `<optgroup label="${l}">${state.clubs.filter((c) => isBike(c) === b).map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join("")}</optgroup>`).join("")}</select></label>
       <label>When was it posted?<input type="datetime-local" id="aWhen" value="${nowLocal}" /></label>
       <label>Caption or post text<textarea id="aText" placeholder="e.g. Tues & Thurs 6pm 📍 Balboa Park at 6th & Laurel. All paces!"></textarea></label>
       <label>Screenshot or flyer image <span class="hint">(optional; read with OCR on this device)</span>
@@ -603,7 +676,8 @@ async function readPost() {
     const text = $("#aText").value + "\n" + addState.ocrText;
     const postedAt = new Date($("#aWhen").value || Date.now());
     const homeP = (club.usual || []).map((u) => state.places.find((p) => p.name === u.place)).find(Boolean);
-    const found = parsePost({ text, postedAt, today: state.today, matchers: state.matchers, home: homeP ? [homeP.lat, homeP.lng] : null });
+    const found = parsePost({ text, postedAt, today: state.today, matchers: state.matchers, home: homeP ? [homeP.lat, homeP.lng] : null, kind: club.kind || "run",
+      usualTimes: (club.usual || []).flatMap((u) => (u.time ? u.days.map((d) => ({ dow: DOW.indexOf(d), time: u.time })) : [])) });
     // No place in the post? Use the club's usual spot for that weekday, like the refresh does.
     const usualPlace = (date) => {
       const u = (club.usual || []).find((x) => x.place && x.days.includes(DOW[dowOf(date)]));
@@ -614,12 +688,12 @@ async function readPost() {
       source: { type: "local", label: "Added by you on this device", postedAt: postedAt.toISOString(), ocr: !!addState.ocrText } }));
     const preview = addState.found;
     out.innerHTML = `${addState.ocrText ? `<details style="margin-bottom:10px"><summary class="hint">Text read from the image</summary><pre style="white-space:pre-wrap;font-size:12px;background:var(--sand);padding:8px;border-radius:8px">${esc(addState.ocrText.trim())}</pre></details>` : ""}
-      ${preview.length ? `<h3>Found ${preview.length} run${preview.length > 1 ? "s" : ""} in the next 7 days</h3>
+      ${preview.length ? `<h3>Found ${preview.length} ${noun(preview.length, isBike(club) ? "bike" : "run")} in the next 7 days</h3>
         <ul class="runs found">${preview.map((e) => runRow(e)).join("")}</ul>
         <div class="btn-row" style="margin-top:10px"><button class="btn purple" id="aSave">Add to my map</button><button class="btn alt" id="aCopy">Copy for manual-posts.json</button></div>
         <p class="hint">"Add to my map" saves on this device only. To share with everyone, paste the copied entry into <code>data/manual-posts.json</code>. The next refresh picks it up.</p>`
-        : `<p class="no-runs">No dated runs found for the next 7 days. Check that the post names a day (or date), a time, and a place.</p>`}
-      ${store.get().length ? `<h3>Runs you added</h3><ul class="runs found">${store.get().map((e) => runRow(attachTrails({ ...e }))).join("")}</ul><div class="btn-row" style="margin-top:8px"><button class="btn alt" id="aClear">Remove runs I added</button></div>` : ""}`;
+        : `<p class="no-runs">No dated ${noun(2, isBike(club) ? "bike" : "run")} found for the next 7 days. Check that the post names a day (or date), a time, and a place.</p>`}
+      ${store.get().length ? `<h3>Meetups you added</h3><ul class="runs found">${store.get().map((e) => runRow(attachTrails({ ...e }))).join("")}</ul><div class="btn-row" style="margin-top:8px"><button class="btn alt" id="aClear">Remove what I added</button></div>` : ""}`;
     $("#aSave")?.addEventListener("click", () => {
       store.set([...store.get(), ...addState.found]);
       refreshAll();
@@ -646,14 +720,27 @@ function initSearch() {
     const q = input.value.trim().toLowerCase();
     if (q.length < 2) { box.classList.remove("open"); return; }
     const seen = new Set();
-    const trails = state.trails.filter((t) => t.name.toLowerCase().includes(q))
-      .sort((a, b) => (b.events.length - a.events.length) || (a.name.toLowerCase().indexOf(q) - b.name.toLowerCase().indexOf(q)) || b.miles - a.miles)
+    // Every word must match something: a club's name, handle, area, tags, or what it does ("mountain bike", "run club beer")
+    const words = q.split(/\s+/);
+    const has = (hay) => words.every((w) => hay.includes(w));
+    const clubHay = (c) => [c.name, c.instagram, c.area, ...(c.tags || []).map((t) => TAGS[t]?.label), ...(isBike(c)
+      ? ["bike bikes biking bicycle cycling cyclist ride rides riding group club", c.bikes.includes("mtb") && "mountain mtb dirt", c.bikes.includes("road") && "road", c.bikes.length > 1 && "gravel"]
+      : ["run runs running runner runners club group"])].filter(Boolean).join(" ").toLowerCase();
+    const trailHay = (t) => `${t.name} ${t.ride ? `bike biking cycling trail path ${t.ride !== "road" ? "mountain mtb" : ""} ${t.ride !== "mtb" ? "road" : ""}` : ""}`.toLowerCase();
+    const inName = (t) => t.name.toLowerCase().includes(q);
+    const trails = state.trails.filter((t) => inName(t) || has(trailHay(t)))
+      .sort((a, b) => inName(b) - inName(a) || (b.events.length - a.events.length) || (a.name.toLowerCase().indexOf(q) - b.name.toLowerCase().indexOf(q)) || b.miles - a.miles)
       .filter((t) => { const k = t.name + t.terrain; if (seen.has(k) && !t.events.length) return false; seen.add(k); return true; }).slice(0, 8);
-    const clubs = state.clubs.filter((c) => (c.name + " " + (c.instagram || "")).toLowerCase().includes(q)).slice(0, 4);
+    const clubs = state.clubs.filter((c) => has(clubHay(c)))
+      .sort((a, b) => b.name.toLowerCase().includes(q) - a.name.toLowerCase().includes(q)).slice(0, 7);
+    // "bike", "mtb", "road ride"... also offer the matching view
+    const wantsBike = /^(?:mtb|mountain(?: bik\w*)?|road (?:b|r)\w*|bik\w*|bicycl\w*|cycl\w*|rid(?:e|es|ing)|gravel)/.test(q);
+    const views = wantsBike ? [/mtb|mountain/.test(q) ? "mtb" : /^road/.test(q) ? "road" : "all"] : /^run(?:s|ning)?(?: club\w*)?$/.test(q) ? ["run"] : [];
     const places = state.places.filter((p) => [p.name, ...(p.aliases || [])].some((a) => a.toLowerCase().includes(q))).slice(0, 4);
     items = [
-      ...clubs.map((c) => ({ type: "club", c, html: `<span class="cdot" style="background:${c.color}"></span>${esc(c.name)}<span class="kind">Club</span>` })),
-      ...trails.map((t) => ({ type: "trail", t, html: `<span class="cdot" style="background:${TERRAIN[t.terrain].color};border-radius:3px"></span><span>${esc(t.name)}${nearName(t) ? `<small style="display:block;color:var(--muted);font-size:12px">near ${esc(nearName(t))}</small>` : ""}</span><span class="kind">${TERRAIN[t.terrain].label} · ${t.miles} mi${t.events.length ? ` · ${t.events.length} runs` : ""}</span>` })),
+      ...views.map((v) => ({ type: "view", v, html: `<b>${v === "run" ? "Show runs only" : v === "all" ? "Show bike groups and bike trails" : `Show ${RIDE[v].label.toLowerCase()} rides and trails`}</b><span class="kind">View</span>` })),
+      ...clubs.map((c) => ({ type: "club", c, html: `<span class="cdot" style="background:${c.color}"></span>${esc(c.name)}<span class="kind">${isBike(c) ? `🚲 ${bikesLabel(c.bikes)}` : "Run club"}</span>` })),
+      ...trails.map((t) => ({ type: "trail", t, html: `<span class="cdot" style="background:${TERRAIN[t.terrain].color};border-radius:3px"></span><span>${esc(t.name)}${nearName(t) ? `<small style="display:block;color:var(--muted);font-size:12px">near ${esc(nearName(t))}</small>` : ""}</span><span class="kind">${TERRAIN[t.terrain].label} · ${t.miles} mi${t.ride ? ` <span class="rdot" style="background:${RIDE[t.ride].color}" title="${RIDE[t.ride].label}"></span>` : ""}${t.events.length ? ` · ${t.events.length} ${noun(t.events.length, kindOf(t.events))}` : ""}</span>` })),
       ...places.map((p) => ({ type: "place", p, html: `📍 ${esc(p.name)}<span class="kind">Place</span>` })),
     ];
     active = -1;
@@ -662,11 +749,13 @@ function initSearch() {
   };
   const pick = (it) => {
     box.classList.remove("open");
+    if (it.type === "view") { input.value = ""; it.v === "run" ? setMode("run") : setMode("bike", it.v); setTab("clubs"); return; }
     input.value = it.type === "trail" ? it.t.name : it.type === "club" ? it.c.name : it.p.name;
     if (it.type === "trail") {
       if (state.selected.has(it.t.id)) { fitTrail(it.t.id); setTab("trails"); }
       else toggleTrail(it.t.id, { fit: true, openTab: true });
     }
+    if (it.type === "club" && !clubInMode(it.c)) setMode(isBike(it.c) ? "bike" : "run", "all");
     if (it.type === "club") document.querySelector(`[data-club="${it.c.id}"]`)?.click();
     if (it.type === "place") map.flyTo([it.p.lat, it.p.lng], 15);
   };
@@ -710,11 +799,14 @@ function renderRefresh() {
 // ---------- wire up ----------
 function refreshAll() {
   collectEvents();
+  renderMode(); renderLegend();
   renderDays(); renderTrails(); renderHalos(); renderPins(); renderFilterBar();
   renderTrailsTab(); renderWeekTab(); renderClubsTab(); renderRefresh();
 }
 function bindControls() {
   document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
+  $("#mode").addEventListener("click", (e) => { const b = e.target.closest("[data-mode]"); if (b) setMode(b.dataset.mode); });
+  $("#submode").addEventListener("click", (e) => { const b = e.target.closest("[data-bike]"); if (b) setMode("bike", b.dataset.bike); });
   $("#days").addEventListener("click", (e) => {
     const b = e.target.closest("[data-day]");
     if (b) return setDay(b.dataset.day);

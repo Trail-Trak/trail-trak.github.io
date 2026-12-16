@@ -1,6 +1,6 @@
 // Checks the post reader against realistic captions.  npm test
 import { readFileSync } from "node:fs";
-import { buildMatchers, parsePost, distanceIn, distanceRange, tagsIn, cleanOcrText, mergeSameRuns } from "../parser.js";
+import { buildMatchers, parsePost, distanceIn, distanceRange, tagsIn, cleanOcrText, mergeSameRuns, bikesIn } from "../parser.js";
 
 const places = JSON.parse(readFileSync("data/places.json", "utf8")).places;
 // A fixed sample, so the tests don't change when the trail data is rebuilt
@@ -66,7 +66,7 @@ eq("clean flyer text is kept whole", cleanOcrText(flyer), flyer);
 dec("a 2 AM time is ignored", "Sat 2a meet at Fiesta Island", []);
 dec("calendar grid without times gives no runs", cleanOcrText("Sun Mon Tue Wed Thu Fri Sat\n01 02 03 04 05 06 07\nCarlsbad O'side Run"), []);
 dec("'sad to cancel' is a cancellation", "We’re quite sad to cancel our first December run tomorrow (Wednesday) due to the rain.", ["2026-12-02 ? ? CANCELLED"]);
-dec("November Project caption", "WEDNESDAY, December 2nd • 6:29AM Bea Evanson Fountain, Balboa Park. Free, all fitness levels", ["2026-12-02 06:29 Balboa Park"]);
+dec("November Project caption", "WEDNESDAY, December 2nd • 6:29AM Bea Evanson Fountain, Balboa Park. Free, all fitness levels", ["2026-12-02 06:29 Bea Evenson Fountain"]);
 dec("'tonight' counts as a time", "See you tonight for Track at UCSD", ["2026-12-01 evening UCSD Triton Track"]);
 dec("PB Run Club caption with 8:30a", "Saturday 5K\nSt. Paul’s – 1376 Felspar St \\ 8:30a\nDistance \\ 5K", ["2026-12-05 08:30 1376 Felspar St"]);
 
@@ -78,6 +78,37 @@ const show = (rs) => rs.map((r) => `${r.date} ${r.time} ${r.place?.name ?? "?"} 
 eq("caption + image of one run make one run", show(mergeSameRuns([capRun, imgRun])), ["2026-12-03 18:00 Balboa Park [walkers,social]"]);
 eq("place-less copy first still takes the place", show(mergeSameRuns([imgRun, capRun])), ["2026-12-03 18:00 Balboa Park [social,walkers]"]);
 eq("same time, different places stay apart", show(mergeSameRuns([capRun, other])).length, 2);
+
+// ---- Bike groups (wording from their own posts and sites, Dec 2026). Today is Tuesday Dec 15. ----
+const ride = (label, text, expect, opts = {}) => {
+  const ev = parsePost({ text, postedAt: "2026-12-15T18:00:00Z", today: "2026-12-15", matchers, needTime: true, kind: "bike", ...opts });
+  eq(label, ev.map((e) => `${e.date} ${e.time ?? e.when ?? "?"} ${e.place?.name ?? "?"}${e.cancelled ? " CANCELLED" : ""}`), expect);
+};
+ride("ride: meet and roll times", "Pretzel Gate! Meet every Wednesday at 6:00PM at Original 40, roll at 6:05PM, 23ish miles.", ["2026-12-16 18:00 Original 40 Brewing"]);
+ride("ride: 9 sharp", "Sunday ride from Dark Horse CV, group rolls out at 9 SHARP", ["2026-12-20 09:00 Dark Horse Coffee Chula Vista"]);
+ride("ride: 8:20:am", "Dec 19th 8:20:am Swami's World Famous Cadence Cyclery Sat Ride", ["2026-12-19 08:20 Cadence Cyclery Encinitas"], { strict: true });
+ride("ride: next week's Sunday stays next week", "Dec 20th 8:00:am Swami's Sunday – Camino del Rey\nDec 27th 8:00:am Swamis Sunday – Coronado", ["2026-12-20 08:00 ?"], { strict: true });
+ride("ride: START line beats the route name", "Dec 19: Black Mountain Open Space Loop\n42 / 2500 route\nSTART: Solana Beach Train Station\n8:30 AM", ["2026-12-19 08:30 Solana Beach Train Station"], { strict: true });
+ride("ride: military time", "Saturday ride rolls at 0830 from UC Cyclery", ["2026-12-19 08:30 UC Cyclery, La Jolla"]);
+ride("ride: bare 8:30 is morning", "Saturday, 8:30 at UC Cyclery", ["2026-12-19 08:30 UC Cyclery, La Jolla"]);
+ride("ride: night ride without pm", "Thursday night ride, 7:30 at Golden Hill Park", ["2026-12-17 19:30 Golden Hill Park"]);
+ride("ride: full moon, bring lights", "Full moon ride Sunday 7:00, Golden Hill Park. Bring lights!", ["2026-12-20 19:00 Golden Hill Park"]);
+ride("ride: No Hands Wednesday at 8:00", "No Hands Wednesday, 8:00 at 3426 Adams", ["2026-12-16 20:00 3426 Adams Ave"], { usualTimes: [{ dow: 3, time: "20:00" }] });
+ride("ride: usual time settles am or pm", "Saturday 9:00, Best Pizza and Brew", ["2026-12-19 09:00 Best Pizza and Brew, Cardiff"], { home: [33.02, -117.28], usualTimes: [{ dow: 6, time: "09:00" }] });
+ride("ride: a repair kit is not a repair clinic", "Saturday ride 8am from Cadence Cyclery, bring a tube and repair kit", ["2026-12-19 08:00 Cadence Cyclery Encinitas"]);
+ride("ride: class 1 e-bikes, world-class views", "Saturday 8am at UC Cyclery. Class 1 e-bikes welcome, world-class views", ["2026-12-19 08:00 UC Cyclery, La Jolla"]);
+ride("ride: cadence is pedaling speed", "Saturday 8am, high cadence drills on the hills. No drop!", ["2026-12-19 08:00 ?"]);
+ride("ride: an address is not a time", "Thursday 5:30pm, meet at 0.5 mi past 1520 J St, Ale Tales", ["2026-12-17 17:30 Ale Tales Taproom"]);
+ride("ride: no ride is a cancellation", "Rain in the forecast. No ride this Thursday!", ["2026-12-17 ? ? CANCELLED"]);
+ride("ride: classes are not rides", "City Cycling class Saturday 9:00 AM, La Mesa. Classroom time and parking lot drills.", []);
+ride("ride: group ride at a class series still counts", "Group ride Saturday 9am from Bikeway Village after our repair clinic", ["2026-12-19 09:00 Bikeway Village, Imperial Beach"]);
+ride("ride: same name, nearer branch (Cardiff)", "Thunder Thursday, 5:15pm Best Pizza and Brew", ["2026-12-17 17:15 Best Pizza and Brew, Cardiff"], { home: [33.02, -117.28] });
+ride("ride: same name, nearer branch (Clairemont)", "Thursday, 5:15pm Best Pizza and Brew", ["2026-12-17 17:15 Best Pizza and Brew, Clairemont"], { home: [32.8, -117.2] });
+eq("bikes: mountain", bikesIn("Beginner MTB ride on singletrack"), ["mtb"]);
+eq("bikes: gravel suits both", bikesIn("Thursday night gravel ride"), ["road", "mtb"]);
+eq("bikes: not said", bikesIn("Social ride, all bikes welcome"), null);
+eq("ride tags leave out run-only tags", tagsIn("No-drop gravel ride, 50 miles of trails, then beers", "bike"), ["beer", "gravel", "nodrop"]);
+eq("run tags leave out ride tags", tagsIn("gravel trail run", "run"), ["trail"]);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

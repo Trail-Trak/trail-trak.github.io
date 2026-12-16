@@ -271,3 +271,33 @@ a { color: var(--lupine); }
 }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 @media (max-width: 900px) { .tod button { padding: 0 8px; } .filterpop { max-width: none; } }
+
+/* ---------- runs / rides switch, bike trails ---------- */
+.modes { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.seg { display: inline-flex; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
+.seg[hidden] { display: none; }
+.seg button { border: 0; background: none; padding: 10px 13px; font-size: 13.5px; font-weight: 600; color: var(--muted); white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button:focus-visible { outline: 2px solid var(--lupine); outline-offset: -2px; }
+.seg button[aria-pressed="true"] { background: var(--poppy); color: #fff; }
+.seg.sub button[aria-pressed="true"] { background: var(--text); color: #fff; }
+.seg i { width: 14px; height: 7px; border-radius: 4px; }
+.rdot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: 0; }
+.suggest .rdot { margin: 0 0 0 4px; }
+.bike-note { white-space: nowrap; }
+.ride-pill { display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 600; padding: 1px 7px; border-radius: 999px; margin-top: 5px; background: #eef4ec; color: #2f6b3c; white-space: nowrap; }
+.club-card .ride-pill { margin-top: 0; }
+.pin.bike { border-radius: 9px 9px 9px 3px; }
+.glowkey { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.glowkey i { display: inline-block; width: 18px; height: 8px; border-radius: 4px; opacity: .65; margin-right: 6px; vertical-align: 1px; }
+@media (max-width: 900px) { .seg button { padding: 7px 10px; font-size: 12.5px; } }
+.tab .badge[hidden] { display: none; }
+@media (max-width: 900px) { /* one swipeable row of chips, so the map stays visible */
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; padding: 2px 2px 6px; margin: -2px; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; }
+  .modes { gap: 6px; }
+  .seg button { padding: 7px 9px; }
+  .seg.sub button { padding: 7px 8px; gap: 4px; }
+  .seg i { width: 9px; height: 9px; }
+}
