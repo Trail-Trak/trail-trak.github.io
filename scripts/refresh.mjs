@@ -181,7 +181,7 @@ for (const club of clubs) {
   const kind = club.kind || "run";
   const usualTimes = (club.usual || []).flatMap((u) => (u.time ? u.days.map((d) => ({ dow: DOW.indexOf(d), time: u.time })) : []));
   const read = (text, postedAt, source, { strict = false, needTime = false } = {}) => {
-    const evs = parsePost({ text, postedAt, today, matchers, home, strict, needTime, kind, usualTimes });
+    const evs = parsePost({ text, postedAt, today, matchers, home, strict, needTime, kind, usualTimes, shop: placeByName.get((club.shop || "").toLowerCase()) || null });
     for (const e of evs) found.push({ ...e, source });
     return evs.length;
   };

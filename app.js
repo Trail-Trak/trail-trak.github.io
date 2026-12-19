@@ -573,7 +573,7 @@ function renderClubsTab() {
       const s = st.get(c.id);
       const n = state.events.filter((e) => e.clubId === c.id && !e.cancelled).length;
       const igState = !s ? "" : s.instagram.startsWith("@") ? `<span class="ok">✓ Instagram read (${s.posts} recent post${s.posts === 1 ? "" : "s"})</span>`
-        : s.instagram === "skipped" ? "" : s.instagram === "later" ? "Instagram: first in line at the next refresh" : s.instagram === "error" ? `<span class="warn">Instagram error</span>` : s.instagram === "no token" ? "Instagram: waiting for token" : "";
+        : s.instagram === "skipped" ? "" : s.instagram === "later" ? "Instagram: first in line at the next refresh" : s.igBad ? "Their Instagram can't be read automatically (often a personal account): check their posts" : s.instagram === "error" ? `<span class="warn">Instagram error</span>` : s.instagram === "no token" ? "Instagram: waiting for token" : "";
       const fav = state.favs.has(c.id);
       return `<article class="club-card${fav ? " fav" : ""}"><div class="av" style="background:${c.color}">${esc(initials(c.name))}</div>
         <div><h4 style="display:flex;gap:6px;align-items:start"><span style="flex:1">${esc(c.name)}</span>
@@ -690,7 +690,7 @@ async function readPost() {
     const text = $("#aText").value + "\n" + addState.ocrText;
     const postedAt = new Date($("#aWhen").value || Date.now());
     const homeP = (club.usual || []).map((u) => state.places.find((p) => p.name === u.place)).find(Boolean);
-    const found = parsePost({ text, postedAt, today: state.today, matchers: state.matchers, home: homeP ? [homeP.lat, homeP.lng] : null, kind: club.kind || "run",
+    const found = parsePost({ text, postedAt, today: state.today, matchers: state.matchers, home: homeP ? [homeP.lat, homeP.lng] : null, kind: club.kind || "run", shop: state.places.find((p) => p.name === club.shop) || null,
       usualTimes: (club.usual || []).flatMap((u) => (u.time ? u.days.map((d) => ({ dow: DOW.indexOf(d), time: u.time })) : [])) });
     // No place in the post? Use the club's usual spot for that weekday, like the refresh does.
     const usualPlace = (date) => {
@@ -750,7 +750,7 @@ function initSearch() {
     // "bike", "mtb", "road ride"... also offer the matching view
     const wantsBike = /^(?:mtb|mountain(?: bik\w*)?|road (?:b|r)\w*|bik\w*|bicycl\w*|cycl\w*|rid(?:e|es|ing)|gravel)/.test(q);
     const views = wantsBike ? [/mtb|mountain/.test(q) ? "mtb" : /^road/.test(q) ? "road" : "all"] : /^run(?:s|ning)?(?: club\w*)?$/.test(q) ? ["run"] : [];
-    const places = state.places.filter((p) => [p.name, ...(p.aliases || [])].some((a) => a.toLowerCase().includes(q))).slice(0, 4);
+    const places = state.places.filter((p) => !p.away && [p.name, ...(p.aliases || [])].some((a) => a.toLowerCase().includes(q))).slice(0, 4);
     items = [
       ...views.map((v) => ({ type: "view", v, html: `<b>${v === "run" ? "Show runs only" : v === "all" ? "Show bike groups and bike trails" : `Show ${RIDE[v].label.toLowerCase()} rides and trails`}</b><span class="kind">View</span>` })),
       ...clubs.map((c) => ({ type: "club", c, html: `<span class="cdot" style="background:${c.color}"></span>${esc(c.name)}<span class="kind">${isBike(c) ? `🚲 ${bikesLabel(c.bikes)}` : "Run club"}</span>` })),

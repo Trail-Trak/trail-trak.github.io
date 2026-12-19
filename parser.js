@@ -168,7 +168,20 @@ function km(a, b) {
   return Math.hypot((a[1] - b[1]) * kx, (a[0] - b[0]) * 110.54);
 }
 
-function findMentions(text, postDate, matchers, { home = null, kind = "run" } = {}) {
+// "Meet at <these words>": keep the place and cut off what follows it. Returns "" when no place is left.
+const DATE_AHEAD = `(?:(?:this|every|next|the)\\s+)?(?:${Object.keys(DAY_WORDS).join("|")}|${Object.keys(MONTHS).join("|")}|christmas|xmas|new year|halloween|thanksgiving|\\d)`;
+const PLACE_TAIL_RE = new RegExp(`(?:\\s+(?:on|this|every)\\s+(?=${DATE_AHEAD})|\\s+(?:around|about|at|by|@|from)\\s+(?=\\d{1,2}(?::\\d\\d)?\\s*(?:[ap]\\b|[ap]\\.?m|$|[,;)]))|[\\s,;–-]+(?=\\d{1,2}(?::\\d\\d)?\\s*[ap]\\.?m\\b)|\\s+for\\s+(?:a|an|some|the|our)\\s|\\s+(?:followed by|and then|then|before|after)\\s).*$`, "i");
+export function cleanPlace(raw) {
+  const full = raw.length >= 70; // the match stops at 70 letters, so the last word may be cut in half
+  let t = raw.replace(PLACE_TAIL_RE, "");
+  if (full && t === raw) t = t.replace(/\s+\S*$/, "");
+  t = t.replace(/[\s,;:(–-]+$/, "").trim();
+  if (/^\d{1,2}(?::\d\d)?\s*[ap]\.?m\b/i.test(t)) return "";                         // a time, not a place
+  if (/^(?:the|our|my)\s+(?:usual|same|normal|regular)?\s*(?:shop|spot|place|store|location)$/i.test(t)) return ""; // "the shop": the club's usual spot fills in
+  return t;
+}
+
+function findMentions(text, postDate, matchers, { home = null, kind = "run", shop = null } = {}) {
   const low = norm(text);
   const days = [], times = [], places = [];
 
@@ -241,13 +254,15 @@ function findMentions(text, postDate, matchers, { home = null, kind = "run" } = 
       cands.push({ at: i, end: i + name.length, trails: list, kind: "trail" });
     }
   }
+  // "Meet at the shop" means the club's own shop
+  if (shop) for (const m of low.matchAll(/(?<![a-z])(?:the|our) (?:bike |run(?:ning)? )?shop(?![a-z])/g)) cands.push({ at: m.index, end: m.index + m[0].length, place: shop, kind: "place" });
   // Longest name first. Two branches with the same name (Best Pizza and Brew): the one nearer the club's usual area
   const far = (c) => (home && c.place ? km([c.place.lat, c.place.lng], home) : 0);
   cands.sort((a, b) => (b.end - b.at) - (a.end - a.at) || far(a) - far(b));
   for (const c of cands) if (!places.some((p) => c.at < p.end && c.end > p.at)) places.push(c);
   if (!places.length) {
     for (const m of text.matchAll(EXPLICIT_PLACE_RE)) {
-      const raw = m[1].replace(/\s+(at|@)\s+\d.*$/i, "").replace(/[\s,;:–-]+$/, "").trim();
+      const raw = cleanPlace(m[1]);
       if (raw && (/\s/.test(raw) || !/^@?[a-z0-9_.]+$/i.test(raw))) places.push({ at: m.index, end: m.index + m[0].length, text: raw, kind: "text" });
     }
   }
@@ -277,16 +292,17 @@ function resolvePlace(p, home) {
  * @param {string} o.today       "YYYY-MM-DD" in Pacific time (defaults to today)
  * @param {object} o.matchers    from buildMatchers()
  * @param {{dow:number,time:string}[]} [o.usualTimes] usual start times, to settle am/pm when a post doesn't say
+ * @param {object} [o.shop]      the club's own shop (from places.json), for "meet at the shop"
  * @param {"run"|"bike"} [o.kind] run club or bike group
  * @param {[number,number]} [o.home] club's usual area, to pick between same-named trails
  */
-export function parsePost({ text, postedAt = new Date(), today = pacificDate(), matchers, home = null, strict = false, needTime = false, kind = "run", usualTimes = [] }) {
+export function parsePost({ text, postedAt = new Date(), today = pacificDate(), matchers, home = null, strict = false, needTime = false, kind = "run", usualTimes = [], shop = null }) {
   // needTime (for Instagram): a run must say when it starts, so calendar grids and photos don't become runs
   // strict (for long web pages): a run needs its own time; nothing is borrowed from elsewhere on the page
   text = (text || "").replace(/\r/g, "");
   const postDate = pacificDate(postedAt);
   const window = new Set(weekWindow(today));
-  const { days, times, places } = findMentions(text, postDate, matchers, { home, kind });
+  const { days, times, places } = findMentions(text, postDate, matchers, { home, kind, shop });
   if (!days.length) return [];
   const recap = RECAP_RE.test(text);
 
@@ -349,6 +365,7 @@ export function parsePost({ text, postedAt = new Date(), today = pacificDate(), 
     const relativeOnly = g.days.every((d) => d.relative);
     if (relativeOnly && recap && !t) return; // "great run this morning!" is a recap, not an invite
 
+    if (p?.place?.away) return; // a club trip outside San Diego
     const place = resolvePlace(p, home);
     const trailIds = places.filter((x) => (x.at >= segStart && x.at < segEnd) && x.kind === "trail")
       .map((x) => resolvePlace(x, home).trailId);

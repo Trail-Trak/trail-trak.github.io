@@ -1,5 +1,5 @@
 {
- "_about": "Meeting spots the post reader recognizes. 'aliases' are lowercase words a caption or flyer might use. Coordinates are approximate (to roughly a block); fix any that are off. Trail names from trails.geojson are recognized automatically too.",
+ "_about": "Meeting spots the post reader recognizes. 'aliases' are lowercase words a caption or flyer might use. Coordinates are approximate (to roughly a block); fix any that are off. Trail names from trails.geojson are recognized automatically too. 'away': true marks a spot outside San Diego; posts that meet there are club trips and are left off the map.",
  "places": [
   {
    "name": "Waterfront Park",
@@ -979,11 +979,15 @@
    ]
   },
   {
-   "name": "3426 Adams Ave",
+   "name": "Blind Lady Ale House",
    "lat": 32.7635,
    "lng": -117.1198,
    "aliases": [
-    "3426 adams"
+    "blind lady ale house",
+    "blind lady alehouse",
+    "blind lady",
+    "3426 adams",
+    "3416 adams"
    ]
   },
   {
@@ -1137,6 +1141,24 @@
    "lng": -116.9306,
    "aliases": [
     "2512 jamacha"
+   ]
+  },
+  {
+   "name": "Canyonside Community Park",
+   "lat": 32.9419,
+   "lng": -117.1327,
+   "aliases": [
+    "canyonside community park",
+    "canyonside park"
+   ]
+  },
+  {
+   "name": "Victoria Ward Park, Honolulu",
+   "lat": 21.2925,
+   "lng": -157.854,
+   "away": true,
+   "aliases": [
+    "victoria ward park"
    ]
   }
  ]

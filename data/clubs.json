@@ -1,5 +1,5 @@
 {
- "_about": "Every run club TrailTrak tracks. 'usual' runs come from public run-club guides (see sources) and are shown as 'usual schedule' until a fresh Instagram post or website update confirms them. 'place' must match a name in places.json (or leave it out when the club rotates). time is 24h 'HH:MM', or null with 'when' (morning/evening/sunset) when the guides don't give one. Edit freely. 'tags' are run types (trail, workout, women, lgbtq, beer, coffee, dogs, walkers, long, social); a usual run can add its own tags. Bike groups have kind 'bike' and 'bikes': which bikes their rides suit ('road', 'mtb', or both for gravel and mixed rides). Groups that ride only some weeks have no 'usual' rides, so only their posts put rides on the map. 'readSite': false links to a club's website without reading rides from it (shop hours, old events and rides outside the county would turn into rides).",
+ "_about": "Every run club TrailTrak tracks. 'usual' runs come from public run-club guides (see sources) and are shown as 'usual schedule' until a fresh Instagram post or website update confirms them. 'place' must match a name in places.json (or leave it out when the club rotates). time is 24h 'HH:MM', or null with 'when' (morning/evening/sunset) when the guides don't give one. Edit freely. 'tags' are run types (trail, workout, women, lgbtq, beer, coffee, dogs, walkers, long, social); a usual run can add its own tags. Bike groups have kind 'bike' and 'bikes': which bikes their rides suit ('road', 'mtb', or both for gravel and mixed rides). Groups that ride only some weeks have no 'usual' rides, so only their posts put rides on the map. 'readSite': false links to a club's website without reading rides from it (shop hours, old events and rides outside the county would turn into rides). 'shop' is the club's own shop in places.json, for posts that say 'meet at the shop'.",
  "sources": {
   "SP": {
    "label": "Sweatpals: The Complete San Diego Running Scene (Sep 2025)",
@@ -1460,7 +1460,6 @@
    "bikes": [
     "road"
    ],
-   "instagram": "pretzelgate",
    "area": "North Park / Point Loma",
    "src": [
     "BIF"
@@ -1477,7 +1476,8 @@
    ],
    "tags": [
     "beer"
-   ]
+   ],
+   "note": "Their Instagram page isn't available (checked Dec 2026). Confirm this ride before you go."
   },
   {
    "id": "no-hands-wednesday",
@@ -1497,7 +1497,7 @@
       "Wed"
      ],
      "time": "20:00",
-     "place": "3426 Adams Ave",
+     "place": "Blind Lady Ale House",
      "distance": "20 mi"
     }
    ],
@@ -1835,7 +1835,8 @@
    ],
    "website": "https://www.aabikes.net/articles/2026-calendar-pg193.htm",
    "readSite": false,
-   "note": "Monthly Sunday field trips, and dirt rides the last Tuesday of the month from April to September."
+   "note": "Monthly Sunday field trips, and dirt rides the last Tuesday of the month from April to September.",
+   "shop": "Adams Avenue Bicycles"
   },
   {
    "id": "gravelstoke",
@@ -1962,7 +1963,8 @@
     }
    ],
    "tags": [],
-   "note": "Hill ride to Cabrillo. Confirm times with the shop."
+   "note": "Hill ride to Cabrillo. Confirm times with the shop.",
+   "shop": "Moment Bicycles Old Town"
   },
   {
    "id": "leucadia-cyclery",
@@ -2027,7 +2029,8 @@
      ]
     }
    ],
-   "tags": []
+   "tags": [],
+   "shop": "Leucadia Cyclery"
   },
   {
    "id": "nccc",

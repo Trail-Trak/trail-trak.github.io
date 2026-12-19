@@ -1,6 +1,6 @@
 // Checks the post reader against realistic captions.  npm test
 import { readFileSync } from "node:fs";
-import { buildMatchers, parsePost, distanceIn, distanceRange, tagsIn, cleanOcrText, mergeSameRuns, bikesIn } from "../parser.js";
+import { buildMatchers, parsePost, distanceIn, distanceRange, tagsIn, cleanOcrText, mergeSameRuns, bikesIn, cleanPlace } from "../parser.js";
 
 const places = JSON.parse(readFileSync("data/places.json", "utf8")).places;
 // A fixed sample, so the tests don't change when the trail data is rebuilt
@@ -93,7 +93,7 @@ ride("ride: military time", "Saturday ride rolls at 0830 from UC Cyclery", ["202
 ride("ride: bare 8:30 is morning", "Saturday, 8:30 at UC Cyclery", ["2026-12-19 08:30 UC Cyclery, La Jolla"]);
 ride("ride: night ride without pm", "Thursday night ride, 7:30 at Golden Hill Park", ["2026-12-17 19:30 Golden Hill Park"]);
 ride("ride: full moon, bring lights", "Full moon ride Sunday 7:00, Golden Hill Park. Bring lights!", ["2026-12-20 19:00 Golden Hill Park"]);
-ride("ride: No Hands Wednesday at 8:00", "No Hands Wednesday, 8:00 at 3426 Adams", ["2026-12-16 20:00 3426 Adams Ave"], { usualTimes: [{ dow: 3, time: "20:00" }] });
+ride("ride: No Hands Wednesday at 8:00", "No Hands Wednesday, 8:00 at 3426 Adams", ["2026-12-16 20:00 Blind Lady Ale House"], { usualTimes: [{ dow: 3, time: "20:00" }] });
 ride("ride: usual time settles am or pm", "Saturday 9:00, Best Pizza and Brew", ["2026-12-19 09:00 Best Pizza and Brew, Cardiff"], { home: [33.02, -117.28], usualTimes: [{ dow: 6, time: "09:00" }] });
 ride("ride: a repair kit is not a repair clinic", "Saturday ride 8am from Cadence Cyclery, bring a tube and repair kit", ["2026-12-19 08:00 Cadence Cyclery Encinitas"]);
 ride("ride: class 1 e-bikes, world-class views", "Saturday 8am at UC Cyclery. Class 1 e-bikes welcome, world-class views", ["2026-12-19 08:00 UC Cyclery, La Jolla"]);
@@ -109,6 +109,17 @@ eq("bikes: gravel suits both", bikesIn("Thursday night gravel ride"), ["road", "
 eq("bikes: not said", bikesIn("Social ride, all bikes welcome"), null);
 eq("ride tags leave out run-only tags", tagsIn("No-drop gravel ride, 50 miles of trails, then beers", "bike"), ["beer", "gravel", "nodrop"]);
 eq("run tags leave out ride tags", tagsIn("gravel trail run", "run"), ["trail"]);
+
+// ---- Messy places from the Dec 18 refresh ----
+const shop = places.find((p) => p.name === "Adams Avenue Bicycles");
+const xmas = "Meet at the shop on Christmas Eve Eve (12/23) around 5pm for some pre-hangs followed by a slow party pace neighborhood stroll to check out some lights.";
+ride("ride: 'the shop' is the club's shop", xmas, ["2026-12-23 17:00 Adams Avenue Bicycles"], { shop, postedAt: "2026-12-18T18:00:00Z", today: "2026-12-18" });
+ride("ride: 'the shop' without a known shop gives no place", xmas, ["2026-12-23 17:00 ?"], { postedAt: "2026-12-18T18:00:00Z", today: "2026-12-18" });
+ride("a time is not a place", "Friday happy hour run! Meet at 6pm, and all ages and abilities are invited", ["2026-12-18 18:00 ?"], { kind: "run" });
+ride("a club trip to Honolulu stays off the map", "Saturday, Dec. 19 at 7 AM\n📍 Victoria Ward Park (in front of Dean & Deluca)", [], { kind: "run" });
+for (const [raw, want] of [["Good Source Coffee", "Good Source Coffee"], ["Cafe by the Bay on Saturday at 8am", "Cafe by the Bay"], ["Bar on Fifth at 6pm", "Bar on Fifth"], ["our usual spot", ""],
+  ["The Corner Bakery, 7:30am sharp", "The Corner Bakery"], ["Pier 5 at 5th Street", "Pier 5 at 5th Street"], ["Park for a quick 5K", "Park"], ["Sunset Park", "Sunset Park"]])
+  eq(`place text: ${raw}`, cleanPlace(raw), want);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
