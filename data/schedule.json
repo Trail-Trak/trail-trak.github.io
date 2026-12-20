@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T13:55:06.087Z",
+ "generatedAt": "2026-12-20T22:56:19.507Z",
  "today": "2026-12-20",
  "window": [
   "2026-12-20",
@@ -15,137 +15,137 @@
  "clubs": [
   {
    "id": "tuesdays-waterfront",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@tuesdayswaterfrontrun",
    "website": "skipped",
    "posts": 5,
    "found": 1,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "sixrun9",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@sixrun9",
    "website": "skipped",
-   "posts": 3,
+   "posts": 2,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "ob-run-club",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@obrunclub",
    "website": "skipped",
    "posts": 1,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "pb-run-club",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@pbrunclub",
    "website": "ok",
    "posts": 4,
    "found": 2,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "milestone",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@milestonerunning",
    "website": "skipped",
    "posts": 3,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "seek-beer",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@seekbeer_runclub",
    "website": "skipped",
    "posts": 0,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "sd-trail-runners",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@sdtrailrunners",
    "website": "skipped",
    "posts": 5,
    "found": 2,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "frwsd",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@f_r_w_s_d",
    "website": "ok",
    "posts": 7,
    "found": 3,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "black-men-run",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@blackmenrunsd",
    "website": "skipped",
    "posts": 4,
    "found": 1,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "santa-mujeres",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@santamujeresrc",
    "website": "skipped",
    "posts": 10,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "la-jolla-rc",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@ljrunclub",
    "website": "skipped",
    "posts": 0,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "lj-track-club",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@ljtrackclub",
    "website": "skipped",
    "posts": 1,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "lez-run",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@lezrunsd",
    "website": "skipped",
    "posts": 0,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "adams-rc",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@adamsrclub",
    "website": "skipped",
    "posts": 0,
@@ -153,31 +153,31 @@
    "errors": [
     "@adamsrunclub: Invalid user id"
    ],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "november-project",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@novemberprojectsd",
    "website": "skipped",
    "posts": 1,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "urban-trail-runners",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@urbantrailrunnerssd",
    "website": "skipped",
    "posts": 0,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "waterfront-social",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "error",
    "website": "skipped",
    "posts": 0,
@@ -195,37 +195,37 @@
   },
   {
    "id": "fleet-feet",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@fleetfeetsandiego",
    "website": "ok",
    "posts": 1,
    "found": 3,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "coastal-rc",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@coastal.runclub",
    "website": "ok",
-   "posts": 2,
+   "posts": 1,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "encinitas-rc",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@encinitasrunclub",
    "website": "skipped",
    "posts": 0,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "trailblazers-nc",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "skipped",
    "website": "ok",
    "posts": 0,
@@ -234,7 +234,7 @@
   },
   {
    "id": "carlsbad-coastal",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "error",
    "website": "skipped",
    "posts": 0,
@@ -252,27 +252,27 @@
   },
   {
    "id": "carlsbad-rc",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@carlsbadrunclub.official",
    "website": "skipped",
    "posts": 0,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "south-o",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@southorunclub",
    "website": "ok",
    "posts": 0,
    "found": 2,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "los-guapos",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "error",
    "website": "skipped",
    "posts": 0,
@@ -290,37 +290,37 @@
   },
   {
    "id": "nobody-cares",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@nobodycaresrunclub",
    "website": "ok",
    "posts": 2,
    "found": 1,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "chismosas",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@chismosasrunclub",
    "website": "skipped",
    "posts": 1,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "ultrabuds",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@ultrabuds",
    "website": "skipped",
    "posts": 3,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "sd-girls-rc",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@sdgirlsrun",
    "website": "skipped",
    "posts": 4,
@@ -328,11 +328,11 @@
    "errors": [
     "@sdgirlsrunclub: Invalid user id"
    ],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "birch-road",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "error",
    "website": "skipped",
    "posts": 0,
@@ -350,17 +350,17 @@
   },
   {
    "id": "chula-vista-rc",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@chulavistarunclub",
    "website": "skipped",
    "posts": 1,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "run-dirty",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "error",
    "website": "skipped",
    "posts": 0,
@@ -380,57 +380,57 @@
   },
   {
    "id": "sby-trail",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@sbytrailrunners",
    "website": "skipped",
    "posts": 2,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "sd-track-club",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@sandiegotrackclub",
    "website": "ok",
-   "posts": 8,
+   "posts": 7,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "body-art",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@bodyartrunclub",
    "website": "skipped",
    "posts": 4,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "reluctant-runners",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@sdreluctantrunners",
    "website": "ok",
    "posts": 1,
    "found": 2,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "i-hate-trail",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@ihatetrailrunningrc",
    "website": "skipped",
    "posts": 6,
    "found": 3,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "latinos-run",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "error",
    "website": "skipped",
    "posts": 0,
@@ -448,17 +448,17 @@
   },
   {
    "id": "allways-ready",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@allwaysreadyactive",
    "website": "ok",
    "posts": 0,
-   "found": 0,
+   "found": 4,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "tecolote-trails-ales",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "skipped",
    "website": "skipped",
    "posts": 0,
@@ -467,7 +467,7 @@
   },
   {
    "id": "double-peak",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "skipped",
    "website": "skipped",
    "posts": 0,
@@ -476,7 +476,7 @@
   },
   {
    "id": "pacific-coast-rc",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "skipped",
    "website": "skipped",
    "posts": 0,
@@ -485,47 +485,47 @@
   },
   {
    "id": "sunday-runday",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@sundayrundayclub",
    "website": "skipped",
    "posts": 0,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "long-run-sunday",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@longrunsundaysd",
    "website": "skipped",
-   "posts": 7,
-   "found": 1,
+   "posts": 6,
+   "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "we-run-sd",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@werun_sd",
    "website": "skipped",
    "posts": 1,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "baddies",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@baddiesrun_sd",
    "website": "skipped",
    "posts": 0,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "mikkeller",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "error",
    "website": "skipped",
    "posts": 0,
@@ -543,17 +543,17 @@
   },
   {
    "id": "earthbound",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@earthbound.trail",
    "website": "skipped",
    "posts": 0,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "run-north-county",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@run_north_county",
    "website": "error",
    "posts": 6,
@@ -561,51 +561,51 @@
    "errors": [
     "website: HTTP 404"
    ],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "sd-bicycle-club",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@sandiegobicycleclub",
    "website": "skipped",
    "posts": 1,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "sdmba",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@sdmba",
    "website": "ok",
    "posts": 5,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "sd-biking",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@sdbiking",
    "website": "skipped",
    "posts": 0,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "ob-rides",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@ob_rides_",
    "website": "skipped",
    "posts": 1,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "pretzel-gate",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "skipped",
    "website": "skipped",
    "posts": 0,
@@ -614,7 +614,7 @@
   },
   {
    "id": "no-hands-wednesday",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "error",
    "website": "skipped",
    "posts": 0,
@@ -632,37 +632,37 @@
   },
   {
    "id": "cranky-thursday",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@crankythursday",
    "website": "skipped",
    "posts": 1,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "team-best",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@teambest.cc",
    "website": "skipped",
-   "posts": 1,
+   "posts": 2,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "rouleur-rollers",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@rouleurrollers",
    "website": "skipped",
    "posts": 1,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "redline-sd",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "error",
    "website": "skipped",
    "posts": 0,
@@ -680,27 +680,27 @@
   },
   {
    "id": "no-panic",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@nopanicsdbikelife",
    "website": "skipped",
    "posts": 0,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "brew-crew-cc",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@brewcrew.cc",
    "website": "skipped",
-   "posts": 1,
+   "posts": 0,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "upright-cyclists",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "skipped",
    "website": "skipped",
    "posts": 0,
@@ -709,37 +709,37 @@
   },
   {
    "id": "shewolves",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@sd_shewolves",
    "website": "skipped",
    "posts": 1,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "nice-n-easy",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@niceneasy_sd",
    "website": "skipped",
    "posts": 0,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "awarewolfs",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@theawarewolfs",
    "website": "skipped",
    "posts": 0,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "rolling-buds",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "error",
    "website": "skipped",
    "posts": 0,
@@ -757,7 +757,7 @@
   },
   {
    "id": "sd-randonneurs",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "error",
    "website": "skipped",
    "posts": 0,
@@ -775,77 +775,77 @@
   },
   {
    "id": "sd-bike-coalition",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@sdbikecoalition",
    "website": "skipped",
    "posts": 3,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "adams-ave-bikes",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@adamsavebikes",
    "website": "skipped",
    "posts": 1,
    "found": 1,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "gravelstoke",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@gravelstoke",
    "website": "skipped",
-   "posts": 3,
+   "posts": 2,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "swamis",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@swamiscycling",
    "website": "ok",
    "posts": 0,
-   "found": 0,
+   "found": 2,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "coureur",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@coureurcycling",
    "website": "skipped",
    "posts": 0,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "moment-bicycles",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@momentbicycles",
    "website": "skipped",
    "posts": 0,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "leucadia-cyclery",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "@leucadiacyclery",
    "website": "skipped",
-   "posts": 2,
+   "posts": 0,
    "found": 0,
    "errors": [],
-   "igRead": "2026-12-20T13:55:06.087Z"
+   "igRead": "2026-12-20T22:56:19.507Z"
   },
   {
    "id": "nccc",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "skipped",
    "website": "skipped",
    "posts": 0,
@@ -854,7 +854,7 @@
   },
   {
    "id": "north-coast-velo",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "skipped",
    "website": "skipped",
    "posts": 0,
@@ -863,7 +863,7 @@
   },
   {
    "id": "canyon-carlsbad",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "skipped",
    "website": "skipped",
    "posts": 0,
@@ -872,7 +872,7 @@
   },
   {
    "id": "bike-buddies",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "skipped",
    "website": "ok",
    "posts": 0,
@@ -881,7 +881,7 @@
   },
   {
    "id": "sd-recyclers",
-   "checked": "2026-12-20T13:55:06.087Z",
+   "checked": "2026-12-20T22:56:19.507Z",
    "instagram": "skipped",
    "website": "skipped",
    "posts": 0,
@@ -913,37 +913,6 @@
    },
    "clubId": "sd-trail-runners",
    "id": "sd-trail-runners-2026-12-20-05:00-11"
-  },
-  {
-   "date": "2026-12-20",
-   "time": "07:00",
-   "when": null,
-   "timeGuessed": false,
-   "place": {
-    "name": "Little Italy",
-    "lat": 32.7246,
-    "lng": -117.169,
-    "approx": false,
-    "kind": "place"
-   },
-   "trailIds": [],
-   "cancelled": false,
-   "confidence": "high",
-   "distance": "long run",
-   "tags": [
-    "long",
-    "dogs"
-   ],
-   "snippet": "🗓️: Sunday 12/20\n\nWe will be singing through the streets of little Italy! \nDog Friendly and Kid Friendly! 🫶🏾\n\nHope to see you there! Happy Holidays! \n\nPS:",
-   "source": {
-    "type": "instagram",
-    "url": "https://www.instagram.com/p/DgxdLs1oFgr/",
-    "postedAt": "2026-12-10T15:27:11+0000",
-    "label": "Instagram post by @longrunsundaysd",
-    "ocr": true
-   },
-   "clubId": "long-run-sunday",
-   "id": "long-run-sunday-2026-12-20-07:00-62"
   },
   {
    "date": "2026-12-20",
@@ -1019,23 +988,26 @@
    "date": "2026-12-20",
    "time": "08:00",
    "when": null,
+   "timeGuessed": false,
    "place": null,
    "trailIds": [],
+   "cancelled": false,
+   "confidence": "high",
    "distance": "60 mi",
    "tags": [
     "coffee"
    ],
-   "cancelled": false,
-   "confidence": "usual",
-   "source": {
-    "type": "usual",
-    "label": "Usual schedule from bike group guides"
-   },
    "bikes": [
     "road"
    ],
+   "snippet": "Dec 20th 8:00:am Swami’s Sunday – Camino del Rey Lofty Coffee La Costa Coffee Rides , Sunday Ride",
+   "source": {
+    "type": "website",
+    "url": "https://swamis.org/events-calendar/",
+    "label": "Club website"
+   },
    "clubId": "swamis",
-   "id": "swamis-2026-12-20-08:00-87"
+   "id": "swamis-2026-12-20-08:00-86"
   },
   {
    "date": "2026-12-20",
@@ -1159,6 +1131,25 @@
    ],
    "clubId": "sd-biking",
    "id": "sd-biking-2026-12-20-11:00-73"
+  },
+  {
+   "date": "2026-12-20",
+   "time": null,
+   "when": "morning",
+   "place": null,
+   "trailIds": [],
+   "distance": "long run",
+   "tags": [
+    "long"
+   ],
+   "cancelled": false,
+   "confidence": "usual",
+   "source": {
+    "type": "usual",
+    "label": "Usual schedule from run club guides"
+   },
+   "clubId": "long-run-sunday",
+   "id": "long-run-sunday-2026-12-20-morning-62"
   },
   {
    "date": "2026-12-20",
@@ -1449,6 +1440,7 @@
    "date": "2026-12-22",
    "time": "06:00",
    "when": null,
+   "timeGuessed": false,
    "place": {
     "name": "MB Performance, 630 Tenth Ave",
     "lat": 32.7106,
@@ -1457,15 +1449,18 @@
     "kind": "place"
    },
    "trailIds": [],
-   "distance": "3–5 mi + coffee",
-   "tags": [
-    "coffee"
-   ],
    "cancelled": false,
-   "confidence": "usual",
+   "confidence": "high",
+   "distance": "3.5 mi",
+   "tags": [
+    "coffee",
+    "social"
+   ],
+   "snippet": "6am on Tuesdays @ Village Cafe (630 Tenth Ave San Diego, CA 92101)",
    "source": {
-    "type": "usual",
-    "label": "Usual schedule from run club guides"
+    "type": "website",
+    "url": "https://beallwaysready.com/run-club-after-miles-coffee/",
+    "label": "Club website"
    },
    "clubId": "allways-ready",
    "id": "allways-ready-2026-12-22-06:00-55"
@@ -2735,6 +2730,7 @@
    "date": "2026-12-24",
    "time": "18:30",
    "when": null,
+   "timeGuessed": false,
    "place": {
     "name": "Sweet Things",
     "lat": 32.711,
@@ -2743,15 +2739,17 @@
     "kind": "place"
    },
    "trailIds": [],
+   "cancelled": false,
+   "confidence": "high",
    "distance": null,
    "tags": [
     "coffee"
    ],
-   "cancelled": false,
-   "confidence": "usual",
+   "snippet": "Thursdays\n6:30pm\n@ Sweet Things\n COMING SOON\n Quick Links\n ACCOUNT \n Events \n Let's Schedule \n Partnership \n Tiktok \n Instagram \n hello@beallwaysready.com \n © 2",
    "source": {
-    "type": "usual",
-    "label": "Usual schedule from run club guides"
+    "type": "website",
+    "url": "https://beallwaysready.com/run-club-after-miles-coffee/",
+    "label": "Club website"
    },
    "clubId": "allways-ready",
    "id": "allways-ready-2026-12-24-18:30-56"
@@ -3225,6 +3223,7 @@
    "date": "2026-12-26",
    "time": "08:20",
    "when": null,
+   "timeGuessed": false,
    "place": {
     "name": "Cadence Cyclery Encinitas",
     "lat": 33.0525,
@@ -3233,19 +3232,21 @@
     "kind": "place"
    },
    "trailIds": [],
+   "cancelled": false,
+   "confidence": "high",
    "distance": "40–60 mi",
    "tags": [],
-   "cancelled": false,
-   "confidence": "usual",
-   "source": {
-    "type": "usual",
-    "label": "Usual schedule from bike group guides"
-   },
    "bikes": [
     "road"
    ],
+   "snippet": "Dec 26th 8:20:am Coronado Ride Cadence Cyclery Specialty Events",
+   "source": {
+    "type": "website",
+    "url": "https://swamis.org/events-calendar/",
+    "label": "Club website"
+   },
    "clubId": "swamis",
-   "id": "swamis-2026-12-26-08:20-86"
+   "id": "swamis-2026-12-26-08:20-87"
   },
   {
    "date": "2026-12-26",
